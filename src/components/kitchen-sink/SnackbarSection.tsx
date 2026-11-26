@@ -2,16 +2,19 @@
 import React from "react";
 import {
   Alert,
+  Box,
   Button,
   Grid,
   Link,
   Paper,
   Snackbar,
+  SnackbarContent,
   Stack,
   Typography,
 } from "@mui/material";
 
 export const SnackbarSection = React.memo(() => {
+  const [openDefault, setOpenDefault] = React.useState(false);
   const [openSuccess, setOpenSuccess] = React.useState(false);
   const [openError, setOpenError] = React.useState(false);
 
@@ -74,22 +77,84 @@ export const SnackbarSection = React.memo(() => {
           Core Patterns
         </Typography>
 
-        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-          <Button
-            variant="contained"
-            color="success"
-            onClick={() => setOpenSuccess(true)}
-          >
-            Open Success Alert Snackbar
-          </Button>
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => setOpenError(true)}
-          >
-            Open Error Alert Snackbar
-          </Button>
+        <Stack spacing={2}>
+          <Box>
+            <Typography
+              variant="subtitle2"
+              gutterBottom
+              sx={{ typography: "mono" as const }}
+            >
+              Default SnackbarContent
+            </Typography>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ mb: 1.5 }}
+            >
+              Static content for theme token / computed-CSS checks (not portaled).
+            </Typography>
+            <Stack spacing={1.5} sx={{ maxWidth: 480 }}>
+              <SnackbarContent message="Default snackbar message." />
+              <SnackbarContent
+                message="Snackbar with action."
+                action={
+                  <Button color="inherit" size="small">
+                    Undo
+                  </Button>
+                }
+              />
+            </Stack>
+          </Box>
+
+          <Box>
+            <Typography
+              variant="subtitle2"
+              gutterBottom
+              sx={{ typography: "mono" as const }}
+            >
+              Alert inside Snackbar
+            </Typography>
+            <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Button
+                variant="contained"
+                color="success"
+                onClick={() => setOpenSuccess(true)}
+              >
+                Open Success Alert Snackbar
+              </Button>
+              <Button
+                variant="contained"
+                color="error"
+                onClick={() => setOpenError(true)}
+              >
+                Open Error Alert Snackbar
+              </Button>
+              <Button
+                variant="outlined"
+                onClick={() => setOpenDefault(true)}
+              >
+                Open Default Message Snackbar
+              </Button>
+            </Stack>
+          </Box>
         </Stack>
+
+        <Snackbar
+          open={openDefault}
+          autoHideDuration={5000}
+          onClose={() => setOpenDefault(false)}
+          message="Note archived."
+          action={
+            <Button
+              color="inherit"
+              size="small"
+              onClick={() => setOpenDefault(false)}
+            >
+              Undo
+            </Button>
+          }
+          anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+        />
 
         <Snackbar
           open={openSuccess}

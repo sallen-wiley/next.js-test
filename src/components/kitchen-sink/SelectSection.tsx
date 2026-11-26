@@ -188,6 +188,61 @@ export const SelectSection = React.memo(() => {
                   gutterBottom
                   sx={{ typography: "mono" as const }}
                 >
+                  Filled + Standard Selects
+                </Typography>
+
+                <Stack
+                  direction="row"
+                  spacing={2}
+                  flexWrap="wrap"
+                  sx={{ gap: 2 }}
+                >
+                  <FormControl variant="filled" sx={{ minWidth: 160 }}>
+                    <InputLabel id="kitchen-select-filled-label">Age</InputLabel>
+                    <Select
+                      labelId="kitchen-select-filled-label"
+                      id="kitchen-select-filled"
+                      value={age}
+                      onChange={handleAgeChange}
+                    >
+                      <MenuItem value="">
+                        <em>None</em>
+                      </MenuItem>
+                      <MenuItem value={10}>Ten</MenuItem>
+                      <MenuItem value={20}>Twenty</MenuItem>
+                      <MenuItem value={30}>Thirty</MenuItem>
+                    </Select>
+                    <FormHelperText>Filled</FormHelperText>
+                  </FormControl>
+
+                  <FormControl variant="standard" sx={{ minWidth: 160 }}>
+                    <InputLabel id="kitchen-select-standard-label">
+                      Age
+                    </InputLabel>
+                    <Select
+                      labelId="kitchen-select-standard-label"
+                      id="kitchen-select-standard"
+                      value={age}
+                      onChange={handleAgeChange}
+                    >
+                      <MenuItem value="">
+                        <em>None</em>
+                      </MenuItem>
+                      <MenuItem value={10}>Ten</MenuItem>
+                      <MenuItem value={20}>Twenty</MenuItem>
+                      <MenuItem value={30}>Thirty</MenuItem>
+                    </Select>
+                    <FormHelperText>Standard</FormHelperText>
+                  </FormControl>
+                </Stack>
+              </Box>
+
+              <Box>
+                <Typography
+                  variant="subtitle2"
+                  gutterBottom
+                  sx={{ typography: "mono" as const }}
+                >
                   Native Select
                 </Typography>
 

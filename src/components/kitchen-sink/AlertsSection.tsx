@@ -156,6 +156,55 @@ export const AlertsSection = React.memo(() => {
                   </Alert>
                 </Stack>
               </Box>
+
+              <Box>
+                <Typography
+                  variant="subtitle2"
+                  gutterBottom
+                  sx={{ typography: "mono" as const }}
+                >
+                  Title only
+                </Typography>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ mb: 1.5 }}
+                >
+                  AlertTitle without body copy — useful for compact notices and
+                  Figma title-only parity checks.
+                </Typography>
+                <Stack sx={{ width: "100%" }} spacing={2}>
+                  {ALERT_VARIANTS.map((variant) => (
+                    <Box key={`title-only-${variant.key}`}>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{
+                          typography: "mono" as const,
+                          display: "block",
+                          mb: 1,
+                        }}
+                      >
+                        {variant.label}
+                      </Typography>
+                      <Stack spacing={1.25}>
+                        {ALERT_SEVERITIES.map((severity) => (
+                          <Alert
+                            key={`title-only-${variant.key}-${severity.key}`}
+                            variant={variant.key}
+                            severity={severity.key}
+                          >
+                            <AlertTitle>
+                              {severity.label} {variant.label.toLowerCase()}{" "}
+                              title
+                            </AlertTitle>
+                          </Alert>
+                        ))}
+                      </Stack>
+                    </Box>
+                  ))}
+                </Stack>
+              </Box>
             </Stack>
           </Paper>
         </Grid>

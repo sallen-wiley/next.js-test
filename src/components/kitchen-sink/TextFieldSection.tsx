@@ -114,6 +114,55 @@ export const TextFieldSection = React.memo(() => {
                   gutterBottom
                   sx={{ typography: "mono" as const }}
                 >
+                  Variants
+                </Typography>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+                  <TextField
+                    label="Outlined"
+                    defaultValue="Value"
+                    fullWidth
+                  />
+                  <TextField
+                    label="Filled"
+                    variant="filled"
+                    defaultValue="Value"
+                    fullWidth
+                  />
+                  <TextField
+                    label="Standard"
+                    variant="standard"
+                    defaultValue="Value"
+                    fullWidth
+                  />
+                </Stack>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  spacing={2}
+                  sx={{ mt: 2 }}
+                >
+                  <TextField
+                    label="Filled (Small)"
+                    variant="filled"
+                    size="small"
+                    defaultValue="Value"
+                    fullWidth
+                  />
+                  <TextField
+                    label="Standard (Small)"
+                    variant="standard"
+                    size="small"
+                    defaultValue="Value"
+                    fullWidth
+                  />
+                </Stack>
+              </Box>
+
+              <Box>
+                <Typography
+                  variant="subtitle2"
+                  gutterBottom
+                  sx={{ typography: "mono" as const }}
+                >
                   Form Props
                 </Typography>
                 <Stack spacing={2}>

@@ -7,15 +7,6 @@ import { inputBaseClasses } from "@mui/material/InputBase";
 // Type augmentations for custom theme properties
 declare module "@mui/material/styles" {
   interface Theme {
-    // Custom theme properties (following MUI docs pattern)
-    customPalette: {
-      primaryLightest: string;
-      secondaryLightest: string;
-      errorLightest: string;
-      warningLightest: string;
-      infoLightest: string;
-      successLightest: string;
-    };
     // Add colorSchemes to Theme interface so we can access it in component overrides to support light/dark mode specific styles
     colorSchemes: {
       light: {
@@ -28,16 +19,6 @@ declare module "@mui/material/styles" {
   }
 
   // Allow configuration using `createTheme()`
-  interface ThemeOptions {
-    customPalette?: {
-      primaryLightest?: string;
-      secondaryLightest?: string;
-      errorLightest?: string;
-      warningLightest?: string;
-      infoLightest?: string;
-      successLightest?: string;
-    };
-  }
 
   interface TypographyVariants {
     sans: CSSProperties;
@@ -278,16 +259,6 @@ let theme = createTheme({
   shape: {
     borderRadius: 4,
   },
-
-  // Custom palette with lightest shades (following MUI docs pattern)
-  customPalette: {
-    primaryLightest: brandColors.brandColors["Primary Heritage"][50],
-    secondaryLightest: brandColors.brandColors.Neutral[50],
-    errorLightest: brandColors.brandColors["System Negative"][50],
-    warningLightest: brandColors.brandColors["System Alert"][50],
-    infoLightest: brandColors.brandColors["System Info"][50],
-    successLightest: brandColors.brandColors["System Positive"][50],
-  },
 });
 // Step 2: Extend the base theme with component overrides that can access theme values for dynamic styling based on light/dark mode, etc.
 theme = createTheme(theme, {
@@ -433,59 +404,6 @@ theme = createTheme(theme, {
         },
       },
     },
-    // MuiAlert: {
-    //   styleOverrides: {
-    //     standardSuccess: ({ theme }: { theme: Theme }) => ({
-    //       // Light mode custom colors, dark mode uses defaults
-    //       ...theme.applyStyles("light", {
-    //         backgroundColor: theme.customPalette.successLightest,
-    //         color: theme.palette.text.primary,
-    //       }),
-    //     }),
-    //     outlinedSuccess: ({ theme }: { theme: Theme }) => ({
-    //       ...theme.applyStyles("light", {
-    //         borderColor: theme.palette.success.main,
-    //         color: theme.palette.success.main,
-    //       }),
-    //     }),
-    //     standardError: ({ theme }: { theme: Theme }) => ({
-    //       ...theme.applyStyles("light", {
-    //         backgroundColor: theme.customPalette.errorLightest,
-    //         color: theme.palette.text.primary,
-    //       }),
-    //     }),
-    //     outlinedError: ({ theme }: { theme: Theme }) => ({
-    //       ...theme.applyStyles("light", {
-    //         borderColor: theme.palette.error.main,
-    //         color: theme.palette.error.main,
-    //       }),
-    //     }),
-    //     standardInfo: ({ theme }: { theme: Theme }) => ({
-    //       ...theme.applyStyles("light", {
-    //         backgroundColor: theme.customPalette.infoLightest,
-    //         color: theme.palette.text.primary,
-    //       }),
-    //     }),
-    //     outlinedInfo: ({ theme }: { theme: Theme }) => ({
-    //       ...theme.applyStyles("light", {
-    //         borderColor: theme.palette.info.main,
-    //         color: theme.palette.info.main,
-    //       }),
-    //     }),
-    //     standardWarning: ({ theme }: { theme: Theme }) => ({
-    //       ...theme.applyStyles("light", {
-    //         backgroundColor: theme.customPalette.warningLightest,
-    //         color: theme.palette.text.primary,
-    //       }),
-    //     }),
-    //     outlinedWarning: ({ theme }: { theme: Theme }) => ({
-    //       ...theme.applyStyles("light", {
-    //         borderColor: theme.palette.warning.main,
-    //         color: theme.palette.warning.main,
-    //       }),
-    //     }),
-    //   },
-    // },
 
     // Dialog component overrides
     MuiDialogTitle: {

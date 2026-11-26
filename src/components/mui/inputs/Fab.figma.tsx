@@ -36,12 +36,12 @@ figma.connect(Fab, fabNode, {
     label: figma.string("Label"),
 
     startIcon: figma.boolean("Start icon?", {
-      true: figma.instance("↳ Icon"),
+      true: figma.children("↳ Start Icon"),
       false: undefined,
     }),
 
     endIcon: figma.boolean("End icon?", {
-      true: figma.instance("↳ Icon"),
+      true: figma.children("↳ End Icon"),
       false: undefined,
     }),
   },
@@ -95,7 +95,8 @@ figma.connect(Fab, fabNode, {
       Disabled: true,
     }),
 
-    icon: figma.instance("↳ Icon"),
+    // Nested <Icon> Size=Inherit; Fab owns the 24px box (MuiFab/iconSize).
+    icon: figma.children("<Icon>"),
   },
 
   example: ({ size, color, disabled, icon }) => (

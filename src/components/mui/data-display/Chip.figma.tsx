@@ -9,14 +9,15 @@ figma.connect(
   {
     props: {
       color: figma.enum("Color", {
-        Default: "default",
+        Default: undefined,
         Primary: "primary",
         Secondary: "secondary",
         Success: "success",
         Error: "error",
         Info: "info",
         Warning: "warning",
-        Neutral: "neutral",
+        // Neutral kept in coded themes (Phenom/Wiley/RPM/etc.) but removed from
+        // the Figma library — not an MUI Chip color in the design system.
       }),
 
       disabled: figma.enum("State", {

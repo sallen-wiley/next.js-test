@@ -5,12 +5,11 @@ import figma from "@figma/code-connect";
 const avatarNode =
   "https://www.figma.com/design/3ZH2uUGxYtIItgBpwjz4NC/UAX-DS---Core-Component-Library--Styles--and-Variables?node-id=6587%3A47403";
 
-// Icon content: design locks Avatar Size ↔ nested Icon Size
-// (40→Large/35, 32→Medium/24, 24→Small/20, 18→Inherit/16).
-// Snippets treat Avatar as the size authority: emit box size + fontSize, nest
-// the icon for glyph identity, and prefer fontSize="inherit" on the icon so it
-// follows Avatar. Nested SVG Code Connect still only resolves at Medium; Font
-// Icon may still emit its own Size token, which matches these pixel sizes.
+// Icon content: nested <Icon> uses Size=Inherit; Avatar owns a literal icon box
+// (40→35, 32→24, 24→20, 18→16). Figma Size variants are library consistency only —
+// MUI has no Avatar size tokens (default 40×40). Prefer fontSize="inherit" on the
+// icon. Nested SVG Code Connect still only resolves at Medium; Font Icon may
+// still emit its own Size token.
 
 figma.connect(Avatar, avatarNode, {
   variant: {

@@ -69,6 +69,31 @@ export const TooltipSection = React.memo(() => {
                 </Tooltip>
               ))}
             </Stack>
+
+            <Typography
+              variant="subtitle2"
+              sx={{ typography: "mono" as const, mt: 3, mb: 1.5 }}
+            >
+              Open (token / CSS check)
+            </Typography>
+            <Stack direction="row" spacing={3} useFlexGap flexWrap="wrap" alignItems="center">
+              <Tooltip title="Default tooltip" open disableHoverListener>
+                <Button variant="outlined" size="small">
+                  default
+                </Button>
+              </Tooltip>
+              <Tooltip
+                arrow
+                open
+                disableHoverListener
+                title="Arrow tooltip for computed styles"
+                placement="top"
+              >
+                <Button variant="outlined" size="small">
+                  arrow
+                </Button>
+              </Tooltip>
+            </Stack>
           </Paper>
         </Grid>
 
