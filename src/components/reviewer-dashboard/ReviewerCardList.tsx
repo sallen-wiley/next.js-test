@@ -129,7 +129,7 @@ export function ReviewerCardList({
       {/* Load More Button */}
       {reviewers.length > displayLimit && (
         <Box sx={{ display: "flex", justifyContent: "center", mt: 3 }}>
-          <Button variant="outlined" color="neutral" onClick={onLoadMore}>
+          <Button variant="outlined" color="secondary" onClick={onLoadMore}>
             Load More ({reviewers.length - displayLimit} remaining)
           </Button>
         </Box>

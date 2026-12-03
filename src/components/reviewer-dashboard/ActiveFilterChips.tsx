@@ -52,7 +52,7 @@ export function ActiveFilterChips({
                 hideUnavailable: false,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -67,7 +67,7 @@ export function ActiveFilterChips({
                 institutionalEmail: false,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -82,7 +82,7 @@ export function ActiveFilterChips({
                 country: "",
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -97,7 +97,7 @@ export function ActiveFilterChips({
                 role: "",
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -112,7 +112,7 @@ export function ActiveFilterChips({
                 responseTimeMax: 0,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -127,7 +127,7 @@ export function ActiveFilterChips({
                 reviewsLast12Months: 0,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -145,7 +145,7 @@ export function ActiveFilterChips({
                 totalReviewsMax: 1000,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -160,7 +160,7 @@ export function ActiveFilterChips({
                 assignedManuscriptsMax: 0,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -178,7 +178,7 @@ export function ActiveFilterChips({
                 publicationYearTo: 0,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -193,7 +193,7 @@ export function ActiveFilterChips({
                 publishedArticlesMin: 0,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -208,7 +208,7 @@ export function ActiveFilterChips({
                 publishedInJournal: false,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -223,7 +223,7 @@ export function ActiveFilterChips({
                 previouslyReviewedForJournal: false,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -238,7 +238,7 @@ export function ActiveFilterChips({
                 inAuthorsGroup: false,
               });
             }}
-            color="neutral"
+            color="default"
             variant="outlined"
           />
         )}
@@ -248,7 +248,7 @@ export function ActiveFilterChips({
           <Chip
             label="Clear All Filters"
             onClick={onClearAll}
-            color="neutral"
+            color="default"
             variant="filled"
             deleteIcon={<CloseIcon />}
             onDelete={onClearAll}

@@ -207,7 +207,7 @@ export function InvitedReviewerCard({
           {isReportSubmitted && (
             <Button
               variant="outlined"
-              color="neutral"
+              color="secondary"
               size="small"
               startIcon={<DescriptionOutlinedIcon />}
               onClick={(e) => onActionMenuOpen(e, reviewer)}

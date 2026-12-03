@@ -80,12 +80,6 @@ let theme = createTheme({
       main: colors.green[700],
     },
     // Custom brand colors using color objects
-    neutral: {
-      main: colors.grey[100],
-      light: colors.grey[50],
-      dark: colors.grey[300],
-      contrastText: colors.cyan[900],
-    },
     black: {
       main: colors.common.black,
       light: colors.grey[800],

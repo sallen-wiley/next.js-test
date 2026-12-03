@@ -79,12 +79,6 @@ let theme = createTheme({
     success: {
       main: designTokens.colorPrimitives.secondary.green[700],
     },
-    neutral: {
-      main: designTokens.colorPrimitives.neutral.grey80,
-      light: lighten(designTokens.colorPrimitives.neutral.grey80, 0.1),
-      dark: darken(designTokens.colorPrimitives.neutral.grey80, 0.1),
-      contrastText: designTokens.colorPrimitives.neutral.white,
-    },
     black: {
       main: designTokens.colorPrimitives.neutral.grey90,
       light: lighten(designTokens.colorPrimitives.neutral.grey90, 0.1),
@@ -131,12 +125,6 @@ let theme = createTheme({
         },
         success: {
           main: designTokens.colorPrimitives.secondary.green[500],
-        },
-        neutral: {
-          main: designTokens.colorPrimitives.neutral.grey40,
-          light: lighten(designTokens.colorPrimitives.neutral.grey40, 0.1),
-          dark: darken(designTokens.colorPrimitives.neutral.grey40, 0.1),
-          contrastText: designTokens.colorPrimitives.neutral.grey90,
         },
         black: {
           main: designTokens.colorPrimitives.neutral.grey90,

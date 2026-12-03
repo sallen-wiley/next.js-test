@@ -345,8 +345,7 @@ export default function QueueInvitationsTab({
           alignItems: "center",
           justifyContent: "space-between",
           bgcolor: "background.paper",
-          boxShadow: (theme) =>
-            `0px -6px 16px 0px color-mix(in srgb, ${theme.palette.neutral.main} 8%, transparent)`,
+          boxShadow: 3,
         }}
       >
         <Button
@@ -366,7 +365,7 @@ export default function QueueInvitationsTab({
         </Button>
         <Button
           variant="outlined"
-          color="neutral"
+          color="secondary"
           size="small"
           onClick={onToggleQueue}
           disabled={queueControl?.queue_active}

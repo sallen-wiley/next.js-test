@@ -1210,7 +1210,7 @@ export default function ReviewerInvitationDashboard() {
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Button
-              color="neutral"
+              color="secondary"
               startIcon={<ArrowBackIcon />}
               onClick={handleBackToArticle}
             >
@@ -1384,7 +1384,7 @@ export default function ReviewerInvitationDashboard() {
           >
             <Button
               variant="outlined"
-              color="neutral"
+              color="secondary"
               size="large"
               onClick={handleToggleQueue}
               disabled={!queueControl?.queue_active}

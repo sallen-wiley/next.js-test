@@ -202,8 +202,7 @@ interface SelectStoryProps {
     | "info"
     | "success"
     | "black"
-    | "white"
-    | "neutral";
+    | "white";
   disabled: boolean;
   error: boolean;
   required: boolean;
@@ -330,7 +329,6 @@ const meta: Meta<typeof SelectDemo> = {
         "success",
         "black",
         "white",
-        "neutral",
       ],
       description: "The color of the component.",
       defaultValue: "primary",
@@ -439,7 +437,6 @@ const COLOR_OPTIONS: SelectStoryProps["color"][] = [
   "success",
   "black",
   "white",
-  "neutral",
 ];
 export const ColorVariations: Story = {
   render: (args) => (
@@ -472,7 +469,7 @@ export const ColorVariations: Story = {
       </Box>
 
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-        <strong>Note:</strong> Some custom theme colors (black, white, neutral)
+        <strong>Note:</strong> Some custom theme colors (black, white)
         may not show visible differences if they&apos;re not properly defined in
         your theme&apos;s palette.
       </Typography>

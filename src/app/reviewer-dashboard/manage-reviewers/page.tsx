@@ -1220,7 +1220,7 @@ export default function ReviewerInvitationDashboard() {
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Button
-              color="neutral"
+              color="secondary"
               startIcon={<ArrowBackIcon />}
               onClick={handleBackToArticle}
             >

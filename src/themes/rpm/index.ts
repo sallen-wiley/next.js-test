@@ -570,12 +570,6 @@ let theme = createTheme({
   palette: {
     contrastThreshold: 4.5,
     // Required global colors
-    neutral: {
-      main: grey[50],
-      light: grey[40],
-      dark: grey["60a"],
-      contrastText: "#000000",
-    },
     black: {
       main: "#000000",
       light: grey[90],

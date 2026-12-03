@@ -298,7 +298,7 @@ export function InvitationEmailModal({
             bgcolor: "background.paper",
           }}
         >
-          <Button onClick={handleClose} color="neutral">
+          <Button onClick={handleClose} color="secondary">
             Cancel
           </Button>
           <Button

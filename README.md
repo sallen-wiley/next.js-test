@@ -107,6 +107,28 @@ npm run storybook
 
 Open [http://localhost:6006](http://localhost:6006) to view the Storybook interface.
 
+To check direct theme URL navigation, start the development server and run:
+
+```powershell
+$env:PLAYWRIGHT_BROWSER_CHANNEL = "msedge"
+node scripts\test-appearance-url.mjs
+```
+
+The test uses an isolated browser. Set `APPEARANCE_TEST_URL` to test a server
+at a different address, or omit `PLAYWRIGHT_BROWSER_CHANNEL` to use Playwright's
+installed Chromium.
+
+To check theme switching on a populated reviewer dashboard, run:
+
+```powershell
+node scripts\test-reviewer-theme-switching.mjs
+```
+
+This uses the same browser and server options above. It requires the development
+server's `NEXT_PUBLIC_SUPABASE_URL` in the environment or `.env.local`/`.env`,
+but mocks the session and all Supabase requests; no real account or data is used.
+It verifies the Phenom page default and switching all themes in light/dark mode.
+
 ## Available Scripts
 
 - `npm run dev` - Start the development server
@@ -176,7 +198,7 @@ The project includes a sophisticated theming system with:
 - **Dynamic theme switching** via FloatingActionButton (FAB)
 - **6 Brand Themes**: Default, Sage, Research Exchange, Wiley, Wiley2025, Phenom
 - **Light/Dark/System Mode**: Full color mode support for all themes
-- **Custom color palettes** with extended neutral, black, and white variants
+- **Custom color palettes** with extended black and white variants
 - **Custom typography scales** per theme with web font integration
 - **Logo switching** with independent runtime controls
 - **Consistent design tokens** exposed via Storybook stories
@@ -198,6 +220,10 @@ Behavior rules:
 - URL appearance params take precedence over page-level forced theme defaults and saved local storage values.
 - Appearance params are preserved through in-app navigation while active.
 - Invalid appearance param values are ignored and removed from the URL.
+
+Use standard MUI tokens across themes: `background.default` or `background.paper`
+for surfaces, `color="secondary"` for secondary buttons, and `color="default"`
+for unaccented chips. The custom `palette.neutral` color is not supported.
 
 ## Development Workflow
 

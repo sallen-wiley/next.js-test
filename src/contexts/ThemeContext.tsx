@@ -4,10 +4,12 @@ import React, {
   createContext,
   useContext,
   useState,
+  useEffect,
   useMemo,
   useCallback,
 } from "react";
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
+import { parseAppearanceUrlParams } from "@/lib/appearanceUrlParams";
 import { themes, getTheme } from "@/themes";
 import type { Theme } from "@mui/material/styles";
 
@@ -46,9 +48,15 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   children,
   defaultTheme = "wiley",
 }) => {
-  // Initialize state with localStorage immediately (if available) to prevent theme flash
   const [currentTheme, setCurrentTheme] = useState<ThemeName>(() => {
     if (typeof window !== "undefined") {
+      const urlTheme = parseAppearanceUrlParams(
+        new URLSearchParams(window.location.search),
+      ).theme;
+      if (urlTheme) {
+        return urlTheme;
+      }
+
       const savedTheme = localStorage.getItem("app-theme") as ThemeName;
       if (savedTheme && themes[savedTheme]) {
         return savedTheme;
@@ -56,6 +64,15 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     }
     return defaultTheme;
   });
+
+  useEffect(() => {
+    const urlTheme = parseAppearanceUrlParams(
+      new URLSearchParams(window.location.search),
+    ).theme;
+    if (urlTheme === currentTheme) {
+      localStorage.setItem("app-theme", currentTheme);
+    }
+  }, [currentTheme]);
 
   // Save theme to localStorage when it changes
   const setTheme = useCallback((themeName: ThemeName) => {

@@ -6,7 +6,7 @@ The Phenom Design System has two distinct component types that both map to MUI's
 
 ### Pills (Interactive)
 
-- **Colors**: Neutral only
+- **Colors**: MUI `default`
 - **Variants**: Outlined, Contained
 - **Border Radius**: Very round (12px+)
 - **Size**: 24px height (one size)
@@ -35,14 +35,14 @@ Use MUI Chip's existing architecture with Phenom-specific theme overrides. **No 
 
 ### Implementation Pattern
 
-#### For Pills (Interactive, Neutral)
+#### For Pills (Interactive, Default Color)
 
 ```tsx
 // Outlined pill
 <Chip
   label="Filter Active"
   variant="outlined"
-  color="neutral"
+  color="default"
   onClick={handleClick}
   onDelete={handleDelete}
 />
@@ -51,7 +51,7 @@ Use MUI Chip's existing architecture with Phenom-specific theme overrides. **No 
 <Chip
   label="Selected"
   variant="filled"
-  color="neutral"
+  color="default"
   onClick={handleClick}
 />
 ```
@@ -100,7 +100,7 @@ The Phenom theme already defines tags with:
 ```typescript
 MuiChip: {
   defaultProps: {
-    // Pills use neutral by default for Phenom
+    // Pills use MUI's default chip color
     // Tags use semantic colors
   },
   styleOverrides: {
@@ -143,9 +143,9 @@ MuiChip: {
     colorPrimary: ({ ownerState }) => {
       const isPill = !!(ownerState.onClick || ownerState.onDelete);
 
-      // Pills should only use neutral
-      if (isPill && ownerState.color !== 'neutral') {
-        console.warn('Pills should use color="neutral" in Phenom theme');
+      // Pills should use the default chip color
+      if (isPill && ownerState.color && ownerState.color !== 'default') {
+        console.warn('Pills should use color="default" in Phenom theme');
       }
     },
   },
@@ -167,7 +167,7 @@ MuiChip: {
 
 - User-initiated actions (filters, selections)
 - Must be clickable or deletable
-- Always use `color="neutral"`
+- Use `color="default"` (or omit the color prop)
 - Use `variant="outlined"` or `variant="filled"`
 
 ### When to Use Tags
@@ -202,7 +202,7 @@ The filter chips currently use:
   onDelete={() => {
     /* clear filter */
   }}
-  color="neutral" // Pills are neutral in Phenom
+  color="default"
   variant="outlined" // or "filled"
   // size removed - pills are always 24px
 />
@@ -222,6 +222,6 @@ The filter chips currently use:
 - [ ] Update Phenom theme `MuiChip` overrides to detect interactivity
 - [ ] Test Pills with `onClick`/`onDelete` handlers
 - [ ] Test Tags without handlers
-- [ ] Update filter chips in ReviewerSearchAndCards to use `color="neutral"`
+- [ ] Update filter chips in ReviewerSearchAndCards to use `color="default"`
 - [ ] Document pattern in component stories
 - [ ] Add Storybook examples for both Pills and Tags

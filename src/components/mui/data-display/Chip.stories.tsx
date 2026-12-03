@@ -20,7 +20,7 @@ The Phenom theme automatically styles chips differently based on interactivity:
 ### Pills (Interactive)
 - **Usage**: Filters, selections, user actions
 - **Styling**: 24px height, 12px border radius, normal text
-- **Color**: Always use \`color="neutral"\` for Phenom Pills
+- **Color**: Use MUI's \`color="default"\` for Phenom Pills
 - **Behavior**: Must have \`onClick\` or \`onDelete\` handlers
 - **Variants**: \`outlined\` or \`filled\`
 
@@ -57,7 +57,6 @@ The theme detects interactivity automatically—no wrapper components or sx prop
         "warning",
         "info",
         "success",
-        "neutral",
       ],
       description: "The color of the component",
     },
@@ -96,30 +95,30 @@ export const Pills: Story = {
           Pills (Interactive) - Outlined
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          Phenom Pills: 24px height, rounded corners, neutral color, normal text
+          Phenom Pills: 24px height, rounded corners, default color, normal text
         </Typography>
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
           <Chip
             label="Filter: Available"
-            color="neutral"
+            color="default"
             variant="outlined"
             onDelete={() => console.log("Delete clicked")}
           />
           <Chip
             label="Country: USA"
-            color="neutral"
+            color="default"
             variant="outlined"
             onDelete={() => console.log("Delete clicked")}
           />
           <Chip
             label="Reviews ≥ 5"
-            color="neutral"
+            color="default"
             variant="outlined"
             onDelete={() => console.log("Delete clicked")}
           />
           <Chip
             label="Clear All"
-            color="neutral"
+            color="default"
             variant="outlined"
             onClick={() => console.log("Clicked")}
           />
@@ -136,19 +135,19 @@ export const Pills: Story = {
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
           <Chip
             label="Active Filter"
-            color="neutral"
+            color="default"
             variant="filled"
             onDelete={() => console.log("Delete clicked")}
           />
           <Chip
             label="Selected Item"
-            color="neutral"
+            color="default"
             variant="filled"
             onClick={() => console.log("Clicked")}
           />
           <Chip
             label="With Icon"
-            color="neutral"
+            color="default"
             variant="filled"
             icon={<DoneIcon />}
             onClick={() => console.log("Clicked")}
@@ -264,7 +263,7 @@ export const PillsVsTags: Story = {
               <Box sx={{ mt: 1 }}>
                 <Chip
                   label="Active Filter"
-                  color="neutral"
+                  color="default"
                   variant="outlined"
                   onDelete={() => {}}
                 />
@@ -277,7 +276,7 @@ export const PillsVsTags: Story = {
               <Box sx={{ mt: 1 }}>
                 <Chip
                   label="Clear All"
-                  color="neutral"
+                  color="default"
                   variant="filled"
                   onClick={() => {}}
                 />
@@ -290,7 +289,7 @@ export const PillsVsTags: Story = {
               <br />
               ✓ Normal text (not uppercase)
               <br />
-              ✓ Always neutral color
+              ✓ Default chip color
               <br />✓ Interactive (clickable/deletable)
             </Typography>
           </Stack>
@@ -341,7 +340,7 @@ export const PillsVsTags: Story = {
 export const Interactive: Story = {
   args: {
     label: "Click or Delete Me",
-    color: "neutral",
+    color: "default",
     variant: "outlined",
     onDelete: () => console.log("Deleted!"),
     onClick: () => console.log("Clicked!"),
@@ -360,14 +359,14 @@ export const WithIcons: Story = {
           <Chip
             label="Success"
             icon={<DoneIcon />}
-            color="neutral"
+            color="default"
             variant="outlined"
             onClick={() => {}}
           />
           <Chip
             label="Delete"
             deleteIcon={<DeleteIcon />}
-            color="neutral"
+            color="default"
             variant="filled"
             onDelete={() => {}}
           />
@@ -399,25 +398,25 @@ export const FilterChips: Story = {
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
         <Chip
           label="Availability: Available"
-          color="neutral"
+          color="default"
           variant="outlined"
           onDelete={() => console.log("Clear availability filter")}
         />
         <Chip
           label="Response Time: ≤7 days"
-          color="neutral"
+          color="default"
           variant="outlined"
           onDelete={() => console.log("Clear response time filter")}
         />
         <Chip
           label="Reviews (12mo): ≥5"
-          color="neutral"
+          color="default"
           variant="outlined"
           onDelete={() => console.log("Clear reviews filter")}
         />
         <Chip
           label="Clear All Filters"
-          color="neutral"
+          color="default"
           variant="filled"
           onClick={() => console.log("Clear all")}
         />

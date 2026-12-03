@@ -244,22 +244,15 @@ export function ArticleCard({
 
         {/* Bottom section */}
         <Box
-          sx={[
-            {
-              bgcolor: (theme) =>
-                `color-mix(in srgb, ${theme.palette.neutral.main} 5%, transparent)`,
-              px: 2,
-              py: 1.5,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 2,
-            },
-            (theme) =>
-              theme.applyStyles("dark", {
-                bgcolor: `color-mix(in srgb, ${theme.palette.common.white} 5%, transparent)`,
-              }),
-          ]}
+          sx={{
+            bgcolor: "background.default",
+            px: 2,
+            py: 1.5,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 2,
+          }}
         >
           <Stack direction="row" spacing={0.5} alignItems="center" flexGrow={1}>
             <Typography

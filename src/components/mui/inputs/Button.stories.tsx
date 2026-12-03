@@ -24,7 +24,6 @@ const meta: Meta<typeof Button> = {
         "error",
         "info",
         "warning",
-        "neutral",
         "black",
         "white",
       ],
@@ -91,11 +90,11 @@ export const WileyBranding: Story = {
   ),
 };
 
-export const CustomColors: Story = {
+export const Secondary: Story = {
   args: {
-    children: "Neutral Color",
+    children: "Secondary Button",
     variant: "contained",
-    color: "neutral",
+    color: "secondary",
     startIcon: false,
     endIcon: false,
   },

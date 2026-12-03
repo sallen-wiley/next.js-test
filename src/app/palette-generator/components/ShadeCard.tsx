@@ -166,7 +166,7 @@ const ShadeCard = React.memo(
                 label="Achromatic"
                 size="small"
                 variant="filled"
-                color="neutral"
+                color="default"
               />
             </Tooltip>
           )}

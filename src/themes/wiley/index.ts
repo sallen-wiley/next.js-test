@@ -91,12 +91,6 @@ let theme = createTheme({
       dark: colors.green[700],
       light: colors.green[300],
     },
-    neutral: {
-      main: colors.grey[800],
-      light: lighten(colors.grey[800], 0.1),
-      dark: darken(colors.grey[800], 0.1),
-      contrastText: colors.common.white,
-    },
     black: {
       main: colors.common.black,
       light: lighten(colors.common.black, 0.1),

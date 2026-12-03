@@ -106,7 +106,7 @@ export function InviteReviewerModal({
       <DialogActions>
         <Button
           variant="outlined"
-          color="neutral"
+          color="secondary"
           onClick={handleAddToQueue}
           disabled={submitting || !email.trim()}
         >

@@ -7,8 +7,6 @@ import "@mui/material/styles";
 
 declare module "@mui/material/styles" {
   interface Palette {
-    /** Custom neutral color palette for all themes */
-    neutral: Palette["primary"];
     /** Custom black color palette for all themes */
     black: Palette["primary"];
     /** Custom white color palette for all themes */
@@ -16,7 +14,6 @@ declare module "@mui/material/styles" {
   }
 
   interface PaletteOptions {
-    neutral?: PaletteOptions["primary"];
     black?: PaletteOptions["primary"];
     white?: PaletteOptions["primary"];
   }
@@ -25,7 +22,6 @@ declare module "@mui/material/styles" {
 // Enable the new colors for Button components
 declare module "@mui/material/Button" {
   interface ButtonPropsColorOverrides {
-    neutral: true;
     black: true;
     white: true;
   }
@@ -39,7 +35,6 @@ declare module "@mui/material/Button" {
 // Enable for Chip components
 declare module "@mui/material/Chip" {
   interface ChipPropsColorOverrides {
-    neutral: true;
     black: true;
     white: true;
   }

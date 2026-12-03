@@ -94,7 +94,7 @@ function ReviewerCard({
                       label="Journal Author"
                       size="small"
                       variant="outlined"
-                      color="neutral"
+                      color="default"
                       sx={{
                         textTransform: "uppercase",
                       }}
@@ -315,7 +315,7 @@ function ReviewerCard({
           <Button
             size="small"
             variant="outlined"
-            color="neutral"
+            color="secondary"
             onClick={() => onAddToQueue(reviewer.id)}
             disabled={conflict}
           >

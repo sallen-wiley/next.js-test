@@ -10,7 +10,6 @@ const PALETTE_KEYS = [
   "warning",
   "info",
   "success",
-  "neutral",
   "black",
   "white",
   "text",

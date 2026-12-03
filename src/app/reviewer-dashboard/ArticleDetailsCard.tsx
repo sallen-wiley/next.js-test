@@ -289,22 +289,15 @@ export function ArticleDetailsCard({
       {/* Bottom section with editors and submitted date */}
       <Collapse in={isExpanded} timeout="auto">
         <Box
-          sx={[
-            {
-              bgcolor: (theme) =>
-                `color-mix(in srgb, ${theme.palette.neutral.main} 5%, transparent)`,
-              px: 2,
-              py: 1.5,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 2,
-            },
-            (theme) =>
-              theme.applyStyles("dark", {
-                bgcolor: `color-mix(in srgb, ${theme.palette.common.white} 5%, transparent)`,
-              }),
-          ]}
+          sx={{
+            bgcolor: "background.default",
+            px: 2,
+            py: 1.5,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 2,
+          }}
         >
           <Stack direction="row" spacing={3} alignItems="center">
             {academicEditor && (
@@ -332,18 +325,11 @@ export function ArticleDetailsCard({
       {/* Additional Information with accordions */}
       <Collapse in={isExpanded} timeout="auto">
         <Box
-          sx={[
-            {
-              bgcolor: (theme) =>
-                `color-mix(in srgb, ${theme.palette.neutral.main} 5%, transparent)`,
-              px: 2,
-              pb: 2,
-            },
-            (theme) =>
-              theme.applyStyles("dark", {
-                bgcolor: `color-mix(in srgb, ${theme.palette.common.white} 5%, transparent)`,
-              }),
-          ]}
+          sx={{
+            bgcolor: "background.default",
+            px: 2,
+            pb: 2,
+          }}
         >
           <Accordion disableGutters elevation={0}>
             <AccordionSummary

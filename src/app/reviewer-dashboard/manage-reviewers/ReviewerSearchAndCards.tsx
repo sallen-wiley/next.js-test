@@ -131,7 +131,7 @@ export function ReviewerSearchAndCards({
         </Tabs>
         <Button
           variant="text"
-          color="neutral"
+          color="secondary"
           startIcon={<EmailIcon />}
           onClick={onInviteManually}
           sx={{ textTransform: "none" }}
@@ -166,7 +166,7 @@ export function ReviewerSearchAndCards({
                 <Button
                   variant="outlined"
                   size="medium"
-                  color="neutral"
+                  color="secondary"
                   endIcon={<FilterListIcon />}
                   onClick={handleFilterClick}
                 >

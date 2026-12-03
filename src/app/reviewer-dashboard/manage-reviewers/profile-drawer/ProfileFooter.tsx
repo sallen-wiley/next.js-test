@@ -10,13 +10,13 @@ export function FeedbackWidget() {
         How accurate is this reviewer suggestion?
       </Typography>
       <Stack direction="row" spacing={1}>
-        <Button color="neutral" variant="outlined" size="small">
+        <Button color="secondary" variant="outlined" size="small">
           Not accurate at all
         </Button>
-        <Button color="neutral" variant="outlined" size="small">
+        <Button color="secondary" variant="outlined" size="small">
           Somewhat accurate
         </Button>
-        <Button color="neutral" variant="outlined" size="small">
+        <Button color="secondary" variant="outlined" size="small">
           Accurate
         </Button>
       </Stack>
@@ -44,8 +44,7 @@ export function ProfileFooter({
         p: 3,
         borderTop: 1,
         borderColor: "divider",
-        boxShadow: (theme) =>
-          `0px -6px 16px color-mix(in srgb, ${theme.palette.neutral.main} 8%, transparent)`,
+        boxShadow: 3,
       }}
     >
       <Button

@@ -54,7 +54,7 @@ export const brandColors = {
     300: "#FFD666",
     400: "#FFC53D",
     500: "#F6AD1D",
-    600: "#C77E00",
+    600: "#C77D00", // Not Wiley.com design system
     // 700: "#AD6800", // official wiley
     700: "#A65F00", // Not Wiley.com design system, but WCAG AA accessible contrast with alert 50 @ 4.51:1, custom tuned and not extrapolated from others
     800: "#874D00",

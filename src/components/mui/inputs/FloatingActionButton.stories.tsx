@@ -32,7 +32,7 @@ const meta: Meta<typeof Fab> = {
         "info",
         "success",
         // To enable custom theme colors, add them here if your theme supports it:
-        // "black", "white", "neutral",
+        // "black", "white",
       ],
     },
     variant: {
