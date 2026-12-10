@@ -24,7 +24,7 @@ import {
   Skeleton,
 } from "@mui/material";
 import FilterListIcon from "@mui/icons-material/FilterList";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import MailOutlineIcon from "@mui/icons-material/MailOutlineOutlined";
 import QueueIcon from "@mui/icons-material/Queue";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
@@ -112,7 +112,7 @@ export function ReviewerSearchAndTable({
           Showing reviewers with AI-generated match scores for this manuscript.
           Use search to browse all reviewers in the database.
         </Alert>
-        <Grid container spacing={2} alignItems="center">
+        <Grid container spacing={2} sx={{ alignItems: "center" }}>
           <Grid size={{ xs: 12, md: 3 }}>
             <TextField
               fullWidth
@@ -315,7 +315,10 @@ export function ReviewerSearchAndTable({
                     {/* Name & Affiliation */}
                     <TableCell>
                       <Box sx={{ minWidth: 200 }}>
-                        <Typography variant="subtitle2" fontWeight={600}>
+                        <Typography
+                          variant="subtitle2"
+                          sx={{ fontWeight: 600 }}
+                        >
                           {reviewer.name}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
@@ -328,7 +331,7 @@ export function ReviewerSearchAndTable({
                     <TableCell align="center">
                       <Typography
                         variant="body2"
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                         color={
                           reviewer.match_score === 0
                             ? "text.disabled"
@@ -462,7 +465,7 @@ export function ReviewerSearchAndTable({
 
                     {/* H-Index */}
                     <TableCell align="center">
-                      <Typography variant="body2" fontWeight={500}>
+                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
                         {reviewer.h_index ?? "—"}
                       </Typography>
                     </TableCell>
@@ -484,7 +487,7 @@ export function ReviewerSearchAndTable({
                     {/* Current Reviews */}
                     <TableCell align="center">
                       <Box>
-                        <Typography variant="body2" fontWeight={600}>
+                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
                           {reviewer.current_review_load}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
@@ -538,7 +541,7 @@ export function ReviewerSearchAndTable({
                       <Stack
                         direction="row"
                         spacing={1}
-                        justifyContent="center"
+                        sx={{ justifyContent: "center" }}
                       >
                         <Tooltip title="View full profile">
                           <IconButton

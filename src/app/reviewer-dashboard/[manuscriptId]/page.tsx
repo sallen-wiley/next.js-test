@@ -120,7 +120,7 @@ export default function ArticleDetailsPage({
       } catch (error) {
         console.error("Error fetching manuscript:", error);
         setError(
-          error instanceof Error ? error.message : "Failed to load manuscript",
+          error instanceof Error ? error.message : "Failed to load manuscript"
         );
       } finally {
         setLoading(false);
@@ -139,12 +139,7 @@ export default function ArticleDetailsPage({
   if (loading) {
     return (
       <Container maxWidth="lg" sx={{ py: 8 }}>
-        <Box
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          minHeight="50vh"
-        >
+        <Box sx={{ minHeight: "50vh", display: "flex" }}>
           <CircularProgress />
         </Box>
       </Container>
@@ -205,7 +200,7 @@ export default function ArticleDetailsPage({
   // Get academic editors from manuscript
   const academicEditors =
     manuscript.assignedEditors?.map(
-      (editor) => editor.full_name || editor.email,
+      (editor) => editor.full_name || editor.email
     ) || [];
 
   return (
@@ -318,7 +313,7 @@ export default function ArticleDetailsPage({
                 },
               }}
             >
-              <Stack direction="row" spacing={2} alignItems="center">
+              <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                 {/* Custom expand icon on the left */}
                 <Box
                   sx={{
@@ -352,7 +347,7 @@ export default function ArticleDetailsPage({
                   pt: 3,
                 }}
               >
-                <Typography variant="subtitle1" fontWeight={600}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                   Invited Reviewers ({invitations.length})
                 </Typography>
                 {queue.length > 0 && (
@@ -363,7 +358,7 @@ export default function ArticleDetailsPage({
                     sx={{ textTransform: "none" }}
                     onClick={() =>
                       router.push(
-                        `${basePath}/manage-reviewers?manuscriptId=${manuscript?.id}&tab=queue`,
+                        `${basePath}/manage-reviewers?manuscriptId=${manuscript?.id}&tab=queue`
                       )
                     }
                   >
@@ -422,7 +417,7 @@ export default function ArticleDetailsPage({
                             invitation.invitation_expiration_date
                           ) {
                             const expirationDate = new Date(
-                              invitation.invitation_expiration_date,
+                              invitation.invitation_expiration_date
                             );
                             if (expirationDate < today) {
                               displayStatus = "expired";
@@ -445,11 +440,11 @@ export default function ArticleDetailsPage({
                             invitation.invitation_expiration_date
                           ) {
                             const expirationDate = new Date(
-                              invitation.invitation_expiration_date,
+                              invitation.invitation_expiration_date
                             );
                             daysUntilDue = Math.ceil(
                               (expirationDate.getTime() - today.getTime()) /
-                                (1000 * 60 * 60 * 24),
+                                (1000 * 60 * 60 * 24)
                             );
                             timeLeftToRespond = isExpired
                               ? "Expired"
@@ -457,7 +452,7 @@ export default function ArticleDetailsPage({
                           } else if (invitation.status === "accepted") {
                             daysUntilDue = Math.ceil(
                               (dueDate.getTime() - today.getTime()) /
-                                (1000 * 60 * 60 * 24),
+                                (1000 * 60 * 60 * 24)
                             );
                             reportSubmissionDeadline = isOverdue
                               ? "Overdue"
@@ -478,12 +473,12 @@ export default function ArticleDetailsPage({
                                   month: "short",
                                   day: "numeric",
                                   year: "numeric",
-                                },
+                                }
                               )}
                               responseDate={
                                 invitation.response_date
                                   ? new Date(
-                                      invitation.response_date,
+                                      invitation.response_date
                                     ).toLocaleDateString("en-US", {
                                       month: "short",
                                       day: "numeric",
@@ -499,7 +494,7 @@ export default function ArticleDetailsPage({
                               expirationDate={
                                 invitation.invitation_expiration_date
                                   ? new Date(
-                                      invitation.invitation_expiration_date,
+                                      invitation.invitation_expiration_date
                                     ).toLocaleDateString("en-US", {
                                       month: "short",
                                       day: "numeric",
@@ -534,7 +529,7 @@ export default function ArticleDetailsPage({
                               onViewProfile={() =>
                                 console.log(
                                   "View profile",
-                                  invitation.reviewer_id,
+                                  invitation.reviewer_id
                                 )
                               }
                               onExtendDeadline={() =>
@@ -598,7 +593,7 @@ export default function ArticleDetailsPage({
                 },
               }}
             >
-              <Stack direction="row" spacing={2} alignItems="center">
+              <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                 <Box
                   sx={{
                     display: "flex",
@@ -645,7 +640,7 @@ export default function ArticleDetailsPage({
                 },
               }}
             >
-              <Stack direction="row" spacing={2} alignItems="center">
+              <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                 <Box
                   sx={{
                     display: "flex",

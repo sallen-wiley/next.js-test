@@ -279,7 +279,7 @@ const ResponsiveLayoutDemo = () => {
         columns → 3 columns → 4 columns → 6 columns as screen size increases.
       </Typography>
 
-      <Grid container spacing={2}>
+      <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((item) => (
           <Grid key={item} size={{ xs: 12, sm: 6, md: 4, lg: 3, xl: 2 }}>
             <Card>
@@ -515,7 +515,7 @@ const AdvancedGridDemo = () => {
         <Typography variant="subtitle2" gutterBottom>
           Comparison: Standard 12-Column System
         </Typography>
-        <Grid container spacing={2}>
+        <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <Grid key={item} size={{ xs: 12, sm: 6, md: 4 }}>
               <Paper
@@ -670,7 +670,7 @@ const DeveloperReference = () => {
           sx={{ fontFamily: "monospace", mb: 3, whiteSpace: "pre-wrap" }}
         >
           {`// ✅ MUI v7 Grid - Basic responsive layout
-<Grid container spacing={2}>
+<Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
   <Grid size={{ xs: 12, md: 6, lg: 4 }}>
     <Card>Content</Card>
   </Grid>

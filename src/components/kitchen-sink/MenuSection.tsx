@@ -21,7 +21,7 @@ const activeProfileAction = "My account";
 export const MenuSection = React.memo(() => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [iconAnchorEl, setIconAnchorEl] = React.useState<null | HTMLElement>(
-    null,
+    null
   );
 
   const menuOpen = Boolean(anchorEl);
@@ -57,7 +57,7 @@ export const MenuSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography

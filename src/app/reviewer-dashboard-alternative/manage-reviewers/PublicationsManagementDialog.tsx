@@ -53,11 +53,17 @@ export default function PublicationsManagementDialog({
               <Paper key={pub.id} variant="outlined" sx={{ p: 2 }}>
                 <Stack
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="flex-start"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                  }}
                 >
                   <Box sx={{ flexGrow: 1 }}>
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center" }}
+                    >
                       <Typography variant="body1">{pub.title}</Typography>
                       {pub.is_related && (
                         <Chip

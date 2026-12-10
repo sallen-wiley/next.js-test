@@ -28,28 +28,28 @@ export const TextFieldSection = React.memo(() => {
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setControlledName(event.target.value);
     },
-    [],
+    []
   );
 
   const handleMultilineChange = React.useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setMultilineValue(event.target.value);
     },
-    [],
+    []
   );
 
   const handleNumberChange = React.useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setNumberValue(event.target.value);
     },
-    [],
+    []
   );
 
   const handleDateChange = React.useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setDateValue(event.target.value);
     },
-    [],
+    []
   );
 
   return (
@@ -82,7 +82,7 @@ export const TextFieldSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -117,11 +117,7 @@ export const TextFieldSection = React.memo(() => {
                   Variants
                 </Typography>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                  <TextField
-                    label="Outlined"
-                    defaultValue="Value"
-                    fullWidth
-                  />
+                  <TextField label="Outlined" defaultValue="Value" fullWidth />
                   <TextField
                     label="Filled"
                     variant="filled"
@@ -260,9 +256,8 @@ export const TextFieldSection = React.memo(() => {
                 <FormControl fullWidth>
                   <Stack
                     direction="row"
-                    alignItems="center"
                     spacing={0.5}
-                    sx={{ mb: 0.5 }}
+                    sx={{ alignItems: "center", mb: 0.5 }}
                   >
                     <InputLabel
                       shrink

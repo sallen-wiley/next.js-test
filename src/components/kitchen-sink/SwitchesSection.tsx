@@ -15,7 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 
-const switchLabel = { inputProps: { "aria-label": "Switch demo" } };
+const switchLabel = { slotProps: { input: { "aria-label": "Switch demo" } } };
 
 export const SwitchesSection = React.memo(() => {
   const [controlledChecked, setControlledChecked] = React.useState(true);
@@ -29,7 +29,7 @@ export const SwitchesSection = React.memo(() => {
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setControlledChecked(event.target.checked);
     },
-    [],
+    []
   );
 
   const handleChannelChange = React.useCallback(
@@ -40,7 +40,7 @@ export const SwitchesSection = React.memo(() => {
         [name]: checked,
       }));
     },
-    [],
+    []
   );
 
   const enabledChannels = Object.values(channelState).filter(Boolean).length;
@@ -75,7 +75,7 @@ export const SwitchesSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -95,7 +95,11 @@ export const SwitchesSection = React.memo(() => {
                 >
                   Basic Switches
                 </Typography>
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{ alignItems: "center" }}
+                >
                   <Switch {...switchLabel} defaultChecked />
                   <Switch {...switchLabel} />
                   <Switch {...switchLabel} disabled defaultChecked />
@@ -142,7 +146,9 @@ export const SwitchesSection = React.memo(() => {
                     <Switch
                       checked={controlledChecked}
                       onChange={handleControlledChange}
-                      inputProps={{ "aria-label": "controlled switch" }}
+                      slotProps={{
+                        input: { "aria-label": "controlled switch" },
+                      }}
                     />
                   }
                   label={
@@ -168,7 +174,11 @@ export const SwitchesSection = React.memo(() => {
               </Typography>
 
               <Stack spacing={1.5}>
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{ alignItems: "center" }}
+                >
                   <Typography
                     variant="caption"
                     color="text.secondary"
@@ -177,12 +187,12 @@ export const SwitchesSection = React.memo(() => {
                     Size
                   </Typography>
                   <Switch
-                    inputProps={{ "aria-label": "small switch" }}
+                    slotProps={{ input: { "aria-label": "small switch" } }}
                     defaultChecked
                     size="small"
                   />
                   <Switch
-                    inputProps={{ "aria-label": "medium switch" }}
+                    slotProps={{ input: { "aria-label": "medium switch" } }}
                     defaultChecked
                   />
                 </Stack>
@@ -190,9 +200,7 @@ export const SwitchesSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={1}
-                  alignItems="center"
-                  flexWrap="wrap"
-                  sx={{ gap: 1 }}
+                  sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}
                 >
                   <Typography
                     variant="caption"

@@ -44,7 +44,7 @@ export function ReviewerCardList({
       <Stack spacing={2}>
         {Array.from({ length: 6 }).map((_, i) => (
           <Card key={i} variant="outlined" sx={{ p: 2 }}>
-            <Stack direction="row" spacing={2} alignItems="center">
+            <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
               <Skeleton variant="rectangular" width={24} height={24} />
               <Box sx={{ flex: 1 }}>
                 <Skeleton width="30%" />

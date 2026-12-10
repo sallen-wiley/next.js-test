@@ -65,11 +65,11 @@ function PaletteGenerator() {
   const [activeHueId, setActiveHueId] = useState<string>("1");
   const [currentPaletteId, setCurrentPaletteId] = useState<string | null>(null);
   const [currentPaletteName, setCurrentPaletteName] = useState<string | null>(
-    null,
+    null
   );
   const [savedPalette, setSavedPalette] = useState<HueSet[] | null>(null);
   const [contrastTargetColor, setContrastTargetColor] = useState<string | null>(
-    null,
+    null
   );
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [exportDialogOpen, setExportDialogOpen] = useState(false);
@@ -170,7 +170,7 @@ function PaletteGenerator() {
 
   const updateHue = (
     id: string,
-    updates: Partial<HueSet> | ((current: HueSet) => Partial<HueSet>),
+    updates: Partial<HueSet> | ((current: HueSet) => Partial<HueSet>)
   ) => {
     setHues((currentHues) =>
       currentHues.map((h) => {
@@ -178,14 +178,14 @@ function PaletteGenerator() {
         const actualUpdates =
           typeof updates === "function" ? updates(h) : updates;
         return { ...h, ...actualUpdates };
-      }),
+      })
     );
   };
 
   const getExportTokenKey = (
     hue: HueSet,
     namingMode: ExportTokenNamingMode,
-    index: number,
+    index: number
   ) => {
     const hueName = hue.name.trim();
     const muiKey = hue.muiName.trim();
@@ -256,7 +256,7 @@ function PaletteGenerator() {
   const handleLoadPalette = (
     loadedPalette: HueSet[],
     paletteId?: string,
-    paletteName?: string,
+    paletteName?: string
   ) => {
     // Validate palette data
     if (
@@ -336,7 +336,7 @@ function PaletteGenerator() {
       if (importedDraftIds.length > 0) {
         const label = importedDraftIds.length === 1 ? "draft" : "drafts";
         setImportNotice(
-          `Imported ${importedDraftIds.length} local ${label} to your account.`,
+          `Imported ${importedDraftIds.length} local ${label} to your account.`
         );
         setLibraryRefreshToken((prev) => prev + 1);
       }
@@ -344,7 +344,7 @@ function PaletteGenerator() {
       if (failed > 0) {
         const noun = failed === 1 ? "draft" : "drafts";
         setImportError(
-          `${failed} ${noun} could not be imported and remain local.`,
+          `${failed} ${noun} could not be imported and remain local.`
         );
       } else {
         dismissImportPrompt();
@@ -379,17 +379,23 @@ function PaletteGenerator() {
         }}
       >
         <Container maxWidth={false} sx={{ py: 4 }}>
-          <Grid container spacing={3}>
+          <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
             {/* Left Column: Editor (9/12) */}
             <Grid size={{ xs: 12, lg: 9 }}>
               <Stack
                 direction="row"
-                justifyContent="space-between"
-                alignItems="center"
-                sx={{ mb: 4 }}
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  mb: 4,
+                }}
               >
                 <Box>
-                  <Stack direction="row" spacing={1} alignItems="center">
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Typography variant="h3" component="h1">
                       HSV Palette Generator
                     </Typography>
@@ -593,7 +599,7 @@ function PaletteGenerator() {
               value={exportTokenNamingMode}
               onChange={(event) =>
                 setExportTokenNamingMode(
-                  event.target.value as ExportTokenNamingMode,
+                  event.target.value as ExportTokenNamingMode
                 )
               }
             >

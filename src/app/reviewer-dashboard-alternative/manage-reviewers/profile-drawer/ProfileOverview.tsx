@@ -23,7 +23,7 @@ export function ProfileOverview({ reviewer }: ProfileOverviewProps) {
   return (
     <Box>
       <Stack spacing={0.5}>
-        <Stack direction="row" spacing={0.5} alignItems="center">
+        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
           <Typography variant="subtitle1">{reviewer.name}</Typography>
           {reviewer.orcid_id && (
             <Tooltip title="ORCID Profile">
@@ -50,7 +50,7 @@ export function ProfileOverview({ reviewer }: ProfileOverviewProps) {
           {reviewer.affiliation}
         </Typography>
 
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <EmailIcon fontSize="small" color="action" />
           <Typography variant="body1" color="text.secondary">
             {reviewer.email}

@@ -117,7 +117,7 @@ export default function ArticleListingPage() {
       },
       { label: "All manuscripts", value: "all", count: manuscripts.length },
     ],
-    [manuscripts.length],
+    [manuscripts.length]
   );
 
   const priorityOptions: FilterOption[] = [
@@ -176,12 +176,7 @@ export default function ArticleListingPage() {
   if (loading) {
     return (
       <Container maxWidth="lg" sx={{ py: 8 }}>
-        <Box
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          minHeight="50vh"
-        >
+        <Box sx={{ minHeight: "50vh", display: "flex" }}>
           <CircularProgress />
         </Box>
       </Container>
@@ -191,7 +186,7 @@ export default function ArticleListingPage() {
   if (manuscripts.length === 0) {
     return (
       <Container maxWidth="lg" sx={{ py: 8 }}>
-        <Typography variant="h4" component="h1" fontWeight={600} sx={{ mb: 3 }}>
+        <Typography variant="h4" component="h1" sx={{ fontWeight: 600, mb: 3 }}>
           My Articles
         </Typography>
         <Alert severity="info">
@@ -203,7 +198,7 @@ export default function ArticleListingPage() {
 
   return (
     <Container maxWidth={false} sx={{ py: 3 }}>
-      <Grid container spacing={2}>
+      <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 3, lg: 3 }}>
           <FilterRail
             journalOptions={journalOptions}
@@ -237,11 +232,13 @@ export default function ArticleListingPage() {
             <Stack
               direction={{ xs: "column", md: "row" }}
               spacing={2}
-              justifyContent="space-between"
-              alignItems={{ xs: "flex-start", md: "center" }}
+              sx={{
+                justifyContent: "space-between",
+                alignItems: { xs: "flex-start", md: "center" },
+              }}
             >
-              <Stack direction="row" spacing={2} alignItems="center">
-                <Typography variant="subtitle1" fontWeight={700}>
+              <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
                   Action Required
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
@@ -254,8 +251,7 @@ export default function ArticleListingPage() {
               <Stack
                 direction="row"
                 spacing={2}
-                alignItems="center"
-                sx={{ minWidth: 220 }}
+                sx={{ alignItems: "center", minWidth: 220 }}
               >
                 <FormLabel
                   sx={{
@@ -289,7 +285,7 @@ export default function ArticleListingPage() {
                   submittedDate.toLocaleDateString("en-GB");
                 const academicEditors =
                   manuscript.assignedEditors?.map(
-                    (editor) => editor.full_name || editor.email,
+                    (editor) => editor.full_name || editor.email
                   ) || [];
 
                 // Get real invitation stats for this manuscript
@@ -326,11 +322,11 @@ export default function ArticleListingPage() {
               })}
             </Stack>
 
-            <Box display="flex" justifyContent="flex-end" sx={{ pt: 1 }}>
+            <Box sx={{ display: "flex", justifyContent: "flex-end", pt: 1 }}>
               <Pagination
                 count={Math.max(
                   1,
-                  Math.ceil(filteredManuscripts.length / ITEMS_PER_PAGE),
+                  Math.ceil(filteredManuscripts.length / ITEMS_PER_PAGE)
                 )}
                 page={page}
                 onChange={(_event, value) => setPage(value)}

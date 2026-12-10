@@ -45,7 +45,7 @@ export const TooltipSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -56,7 +56,12 @@ export const TooltipSection = React.memo(() => {
               Placement Variants
             </Typography>
 
-            <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap">
+            <Stack
+              direction="row"
+              spacing={1.5}
+              useFlexGap
+              sx={{ flexWrap: "wrap" }}
+            >
               {placements.map((placement) => (
                 <Tooltip
                   key={placement}
@@ -76,7 +81,12 @@ export const TooltipSection = React.memo(() => {
             >
               Open (token / CSS check)
             </Typography>
-            <Stack direction="row" spacing={3} useFlexGap flexWrap="wrap" alignItems="center">
+            <Stack
+              direction="row"
+              spacing={3}
+              useFlexGap
+              sx={{ alignItems: "center", flexWrap: "wrap" }}
+            >
               <Tooltip title="Default tooltip" open disableHoverListener>
                 <Button variant="outlined" size="small">
                   default
@@ -107,7 +117,7 @@ export const TooltipSection = React.memo(() => {
               Arrow + Rich Message
             </Typography>
 
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
               <Typography variant="body2">Need more information?</Typography>
               <Tooltip
                 arrow

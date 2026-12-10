@@ -97,12 +97,11 @@ export function FilterRail({
       >
         <Stack
           direction="row"
-          alignItems="center"
-          justifyContent="space-between"
+          sx={{ alignItems: "center", justifyContent: "space-between" }}
         >
           <Typography
             variant="subtitle1"
-            fontWeight={700}
+            sx={{ fontWeight: 700 }}
             color="text.secondary"
           >
             Filters
@@ -157,9 +156,11 @@ export function FilterRail({
                 label={
                   <Stack
                     direction="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    width="100%"
+                    sx={{
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      width: "100%",
+                    }}
                   >
                     <Box component="span" sx={{ flex: 1 }}>
                       {option.label}
@@ -211,9 +212,11 @@ export function FilterRail({
                 label={
                   <Stack
                     direction="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    width="100%"
+                    sx={{
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      width: "100%",
+                    }}
                   >
                     <Box component="span" sx={{ flex: 1 }}>
                       {option.label}

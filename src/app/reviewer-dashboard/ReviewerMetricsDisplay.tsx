@@ -90,8 +90,12 @@ export function renderMetricStat(
 ): React.ReactNode {
   if (value === undefined) return null;
   return (
-    <Stack direction="row" spacing={0.5} alignItems="center">
-      <Typography variant="body1" color="text.secondary" fontWeight="bold">
+    <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+      <Typography
+        variant="body1"
+        color="text.secondary"
+        sx={{ fontWeight: "bold" }}
+      >
         {value}
       </Typography>
       <Typography variant="body1" color="text.secondary">

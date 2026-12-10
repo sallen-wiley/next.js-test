@@ -34,7 +34,7 @@ export const PaperSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={2} alignItems="stretch">
+      <Grid container spacing={2} sx={{ alignItems: "stretch" }}>
         {elevations.map((elevation) => (
           <Grid key={elevation} size={{ xs: 12, sm: 6, md: 4, lg: 2.4 }}>
             <Paper sx={{ p: 2, height: "100%" }} elevation={elevation}>

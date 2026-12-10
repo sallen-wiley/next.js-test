@@ -140,7 +140,7 @@ export function InvitedReviewerCard({
           <MoreHorizIcon fontSize="small" />
         </IconButton>
 
-        <Grid container spacing={2}>
+        <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
           {/* Left column - grows to fill available space */}
           <Grid size={{ xs: 12, lg: "grow" }}>
             <Stack spacing={1}>
@@ -154,7 +154,7 @@ export function InvitedReviewerCard({
               </Box>
 
               {/* Reviewer name */}
-              <Typography variant="h6" component="h3" fontWeight={600}>
+              <Typography variant="h6" component="h3" sx={{ fontWeight: 600 }}>
                 {reviewerName}
               </Typography>
 

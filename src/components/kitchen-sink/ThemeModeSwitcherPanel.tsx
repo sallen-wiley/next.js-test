@@ -34,11 +34,6 @@ const themeMetadata: Partial<Record<ThemeName, ThemeMeta>> = {
     description: "Standard Material UI baseline",
     color: "#1976D2",
   },
-  sage: {
-    label: "Sage",
-    description: "Nature-inspired with serif headings",
-    color: "#2E8B57",
-  },
   wiley: {
     label: "Wiley",
     description: "Professional academic theme",
@@ -108,10 +103,10 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
   const { applyAppearance } = useAppearanceController();
 
   const [themeAnchorEl, setThemeAnchorEl] = React.useState<HTMLElement | null>(
-    null,
+    null
   );
   const [modeAnchorEl, setModeAnchorEl] = React.useState<HTMLElement | null>(
-    null,
+    null
   );
 
   const resolvedMode = (mode ?? "system") as ColorMode;
@@ -170,7 +165,7 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               onClick={() => {
                 applyAppearance(
                   { theme: themeName },
-                  { syncUrl: true, pinParams: true },
+                  { syncUrl: true, pinParams: true }
                 );
                 setThemeAnchorEl(null);
               }}
@@ -189,7 +184,9 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               <ListItemText
                 primary={meta.label}
                 secondary={meta.description}
-                slotProps={{ primary: { fontWeight: isSelected ? 600 : 400 } }}
+                slotProps={{
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
+                }}
               />
               {isSelected && (
                 <CheckIcon sx={{ color: "primary.main", ml: 1 }} />
@@ -214,7 +211,7 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               onClick={() => {
                 applyAppearance(
                   { mode: modeName },
-                  { syncUrl: true, pinParams: true },
+                  { syncUrl: true, pinParams: true }
                 );
                 setModeAnchorEl(null);
               }}
@@ -224,7 +221,9 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               <ListItemText
                 primary={meta.label}
                 secondary={meta.description}
-                slotProps={{ primary: { fontWeight: isSelected ? 600 : 400 } }}
+                slotProps={{
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
+                }}
               />
               {isSelected && (
                 <CheckIcon sx={{ color: "primary.main", ml: 1 }} />

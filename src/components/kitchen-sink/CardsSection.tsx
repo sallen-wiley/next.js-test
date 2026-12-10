@@ -43,7 +43,7 @@ export const CardsSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="stretch">
+      <Grid container spacing={3} sx={{ alignItems: "stretch" }}>
         <Grid size={{ xs: 12, md: 4 }}>
           <Card>
             <CardContent>

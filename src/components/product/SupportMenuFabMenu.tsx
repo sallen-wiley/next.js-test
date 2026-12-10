@@ -17,7 +17,7 @@ import {
   Box,
   Typography,
 } from "@mui/material";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import ChatBubbleRoundedIcon from "@mui/icons-material/ChatBubbleRounded";
 import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import FeedbackRoundedIcon from "@mui/icons-material/FeedbackRounded";
@@ -57,7 +57,7 @@ const SupportMenuFabMenu = () => {
     setShowFeedback(false);
   };
   const handleSnackbarClose = (
-    _event?: React.SyntheticEvent | Event,
+    _event?: React.SyntheticEvent | Event | null,
     reason?: string
   ) => {
     if (reason === "clickaway") return;
@@ -119,7 +119,7 @@ const SupportMenuFabMenu = () => {
       <Dialog open={showFeedback} onClose={handleFeedbackClose}>
         <DialogTitle>Leave Feedback</DialogTitle>
         <DialogContent>
-          <Box display="flex" flexDirection="column" gap={2}>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <Typography component="legend">Your experience</Typography>
             <Rating
               name="product-rating"

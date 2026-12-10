@@ -111,7 +111,7 @@ export const CountrySelect: Story = {
           helperText={args.helperText}
           slotProps={{
             htmlInput: {
-              ...params.inputProps,
+              ...params.slotProps.htmlInput,
               autoComplete: "new-password",
             },
           }}
@@ -297,14 +297,15 @@ export const SearchAsYouType: Story = {
             // @ts-expect-error: helperText is not a valid prop for Autocomplete, but used in stories
             helperText={args.helperText}
             slotProps={{
+              ...params.slotProps,
               input: {
-                ...params.InputProps,
+                ...params.slotProps?.input,
                 endAdornment: (
                   <React.Fragment>
                     {loading ? (
                       <CircularProgress color="inherit" size={20} />
                     ) : null}
-                    {params.InputProps.endAdornment}
+                    {params.slotProps?.input?.endAdornment}
                   </React.Fragment>
                 ),
               },

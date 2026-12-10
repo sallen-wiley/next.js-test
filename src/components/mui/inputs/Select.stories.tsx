@@ -54,10 +54,12 @@ export const TruncatedMenuItems: Story = {
             onChange={() => {}}
             autoWidth={args.autoWidth}
             MenuProps={{
-              PaperProps: {
-                sx: {
-                  minWidth: 250,
-                  maxWidth: 400,
+              slotProps: {
+                paper: {
+                  sx: {
+                    minWidth: 250,
+                    maxWidth: 400,
+                  },
                 },
               },
             }}
@@ -121,10 +123,12 @@ export const WrappedMenuItems: Story = {
             onChange={() => {}}
             autoWidth={args.autoWidth}
             MenuProps={{
-              PaperProps: {
-                sx: {
-                  minWidth: 250,
-                  maxWidth: 400,
+              slotProps: {
+                paper: {
+                  sx: {
+                    minWidth: 250,
+                    maxWidth: 400,
+                  },
                 },
               },
             }}
@@ -453,7 +457,11 @@ export const ColorVariations: Story = {
       <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
         {COLOR_OPTIONS.map((color) => (
           <Box key={color} sx={{ minWidth: 200 }}>
-            <Typography variant="caption" display="block" gutterBottom>
+            <Typography
+              variant="caption"
+              sx={{ display: "block" }}
+              gutterBottom
+            >
               {color}
             </Typography>
             <SelectDemo
@@ -469,9 +477,9 @@ export const ColorVariations: Story = {
       </Box>
 
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-        <strong>Note:</strong> Some custom theme colors (black, white)
-        may not show visible differences if they&apos;re not properly defined in
-        your theme&apos;s palette.
+        <strong>Note:</strong> Some custom theme colors (black, white) may not
+        show visible differences if they&apos;re not properly defined in your
+        theme&apos;s palette.
       </Typography>
     </Box>
   ),
@@ -661,9 +669,11 @@ export const MenuWidthMatching: Story = {
                 label="Journal"
                 autoWidth={false}
                 MenuProps={{
-                  PaperProps: {
-                    sx: {
-                      width: 300, // Match the FormControl width exactly
+                  slotProps: {
+                    paper: {
+                      sx: {
+                        width: 300, // Match the FormControl width exactly
+                      },
                     },
                   },
                 }}
@@ -689,7 +699,11 @@ export const MenuWidthMatching: Story = {
               available space.
             </Typography>
             <Box sx={{ width: 400, border: "1px dashed #ccc", p: 2 }}>
-              <Typography variant="caption" display="block" gutterBottom>
+              <Typography
+                variant="caption"
+                sx={{ display: "block" }}
+                gutterBottom
+              >
                 Container: 400px wide
               </Typography>
               <FormControl fullWidth>
@@ -701,9 +715,11 @@ export const MenuWidthMatching: Story = {
                   label="Journal"
                   autoWidth={false}
                   MenuProps={{
-                    PaperProps: {
-                      sx: {
-                        width: "100%", // Menu matches the full container width
+                    slotProps: {
+                      paper: {
+                        sx: {
+                          width: "100%", // Menu matches the full container width
+                        },
                       },
                     },
                   }}
@@ -750,8 +766,8 @@ export const MenuWidthMatching: Story = {
 
         <Box sx={{ mt: 2, p: 2, bgcolor: "background.paper", borderRadius: 1 }}>
           <Typography variant="body2" color="text.secondary">
-            <strong>Answer:</strong> Use MenuProps.PaperProps.sx.width with a
-            specific value (option #2) or &quot;100%&quot; (option #3). Always
+            <strong>Answer:</strong> Use MenuProps.slotProps.paper.sx.width with
+            a specific value (option #2) or &quot;100%&quot; (option #3). Always
             wrap MenuItem content in Typography with noWrap for proper text
             truncation. Avoid autoWidth=true when you want consistent menu
             width.

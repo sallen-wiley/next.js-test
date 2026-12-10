@@ -25,7 +25,7 @@ export const ChipsSection = React.memo(() => {
 
   const handleDelete = React.useCallback((chipToDelete: ChipItem) => {
     setChipItems((chips) =>
-      chips.filter((chip) => chip.key !== chipToDelete.key),
+      chips.filter((chip) => chip.key !== chipToDelete.key)
     );
   }, []);
 
@@ -59,7 +59,7 @@ export const ChipsSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -82,8 +82,7 @@ export const ChipsSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={1}
-                  flexWrap="wrap"
-                  sx={{ gap: 1 }}
+                  sx={{ gap: 1, flexWrap: "wrap" }}
                 >
                   <Chip label="Chip Filled" />
                   <Chip label="Chip Outlined" variant="outlined" />
@@ -102,8 +101,7 @@ export const ChipsSection = React.memo(() => {
                   <Stack
                     direction="row"
                     spacing={1}
-                    flexWrap="wrap"
-                    sx={{ gap: 1 }}
+                    sx={{ gap: 1, flexWrap: "wrap" }}
                   >
                     <Chip label="Clickable" onClick={() => {}} />
                     <Chip
@@ -116,8 +114,7 @@ export const ChipsSection = React.memo(() => {
                   <Stack
                     direction="row"
                     spacing={1}
-                    flexWrap="wrap"
-                    sx={{ gap: 1 }}
+                    sx={{ gap: 1, flexWrap: "wrap" }}
                   >
                     <Chip label="Deletable" onDelete={() => {}} />
                     <Chip
@@ -130,8 +127,7 @@ export const ChipsSection = React.memo(() => {
                   <Stack
                     direction="row"
                     spacing={1}
-                    flexWrap="wrap"
-                    sx={{ gap: 1 }}
+                    sx={{ gap: 1, flexWrap: "wrap" }}
                   >
                     <Chip
                       label="Clickable Deletable"
@@ -150,8 +146,7 @@ export const ChipsSection = React.memo(() => {
                   <Stack
                     direction="row"
                     spacing={1}
-                    flexWrap="wrap"
-                    sx={{ gap: 1 }}
+                    sx={{ gap: 1, flexWrap: "wrap" }}
                   >
                     <Chip
                       label="Clickable Link"
@@ -181,8 +176,7 @@ export const ChipsSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={1}
-                  flexWrap="wrap"
-                  sx={{ gap: 1 }}
+                  sx={{ gap: 1, flexWrap: "wrap" }}
                 >
                   <Chip avatar={<Avatar>M</Avatar>} label="Avatar" />
                   <Chip
@@ -217,8 +211,7 @@ export const ChipsSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={1}
-                  flexWrap="wrap"
-                  sx={{ gap: 1 }}
+                  sx={{ gap: 1, flexWrap: "wrap" }}
                 >
                   <Chip label="primary" color="primary" />
                   <Chip label="secondary" color="secondary" />
@@ -230,8 +223,7 @@ export const ChipsSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={1}
-                  flexWrap="wrap"
-                  sx={{ gap: 1 }}
+                  sx={{ gap: 1, flexWrap: "wrap" }}
                 >
                   <Chip label="primary" color="primary" variant="outlined" />
                   <Chip label="success" color="success" variant="outlined" />

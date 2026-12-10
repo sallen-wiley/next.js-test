@@ -97,7 +97,7 @@ export const Pills: Story = {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           Phenom Pills: 24px height, rounded corners, default color, normal text
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip
             label="Filter: Available"
             color="default"
@@ -132,7 +132,7 @@ export const Pills: Story = {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           Filled variant for selected/active states
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip
             label="Active Filter"
             color="default"
@@ -169,7 +169,7 @@ export const Tags: Story = {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           Phenom Tags: 20px height, 2px radius, uppercase, no handlers
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip label="DRAFT" color="default" variant="outlined" />
           <Chip label="PENDING" color="warning" variant="outlined" />
           <Chip label="APPROVED" color="success" variant="outlined" />
@@ -186,7 +186,7 @@ export const Tags: Story = {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           Solid backgrounds for high contrast
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip label="URGENT" color="error" variant="filled" />
           <Chip label="IMPORTANT" color="warning" variant="filled" />
           <Chip label="COMPLETE" color="success" variant="filled" />
@@ -202,7 +202,7 @@ export const Tags: Story = {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           Custom Phenom variant: light background with colored text
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip label="SCHEDULED" color="primary" variant="solid-light" />
           <Chip label="OPTIONAL" color="info" variant="solid-light" />
           <Chip label="CAUTION" color="warning" variant="solid-light" />
@@ -217,7 +217,7 @@ export const Tags: Story = {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           16px height for compact displays
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip label="BETA" color="info" variant="outlined" size="small" />
           <Chip label="NEW" color="success" variant="filled" size="small" />
           <Chip
@@ -355,7 +355,7 @@ export const WithIcons: Story = {
         <Typography variant="subtitle2" gutterBottom>
           Pills with Icons
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip
             label="Success"
             icon={<DoneIcon />}
@@ -377,7 +377,7 @@ export const WithIcons: Story = {
         <Typography variant="subtitle2" gutterBottom>
           Tags with Icons (rare but supported)
         </Typography>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           <Chip label="VERIFIED" icon={<DoneIcon />} color="success" />
         </Stack>
       </Box>
@@ -395,7 +395,7 @@ export const FilterChips: Story = {
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
         Real-world usage: Reviewer search filters
       </Typography>
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
         <Chip
           label="Availability: Available"
           color="default"
@@ -436,19 +436,19 @@ export const StatusTags: Story = {
         Real-world usage: Document status indicators
       </Typography>
       <Stack spacing={2}>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Chip label="SUBMITTED" color="info" variant="outlined" />
           <Typography variant="body2">Initial submission</Typography>
         </Stack>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Chip label="PEER REVIEW" color="warning" variant="filled" />
           <Typography variant="body2">Currently being reviewed</Typography>
         </Stack>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Chip label="ACCEPTED" color="success" variant="filled" />
           <Typography variant="body2">Approved for publication</Typography>
         </Stack>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Chip label="REJECTED" color="error" variant="outlined" />
           <Typography variant="body2">Not approved</Typography>
         </Stack>

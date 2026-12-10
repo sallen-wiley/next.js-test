@@ -70,7 +70,7 @@ const GlobalHeader: React.FC<GlobalHeaderProps> = ({
             height: 80,
           }}
         >
-          <Box display="flex" alignItems="center" gap={2}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             {onMenuClick && (
               <IconButton
                 color="inherit"
@@ -85,7 +85,7 @@ const GlobalHeader: React.FC<GlobalHeaderProps> = ({
           </Box>
           <Box>
             {rightSlot || (
-              <Box display="flex" alignItems="center" gap={2}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                 {rightSlotPrefix}
                 <HeaderAuthActions />
               </Box>

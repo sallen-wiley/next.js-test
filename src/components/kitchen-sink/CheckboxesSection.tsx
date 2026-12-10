@@ -15,7 +15,9 @@ import {
   Typography,
 } from "@mui/material";
 
-const checkboxLabel = { inputProps: { "aria-label": "Checkbox demo" } };
+const checkboxLabel = {
+  slotProps: { input: { "aria-label": "Checkbox demo" } },
+};
 
 export const CheckboxesSection = React.memo(() => {
   const [checked, setChecked] = React.useState<[boolean, boolean]>([
@@ -27,21 +29,21 @@ export const CheckboxesSection = React.memo(() => {
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setChecked([event.target.checked, event.target.checked]);
     },
-    [],
+    []
   );
 
   const handleFirstChildChange = React.useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setChecked([event.target.checked, checked[1]]);
     },
-    [checked],
+    [checked]
   );
 
   const handleSecondChildChange = React.useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setChecked([checked[0], event.target.checked]);
     },
-    [checked],
+    [checked]
   );
 
   return (
@@ -73,7 +75,7 @@ export const CheckboxesSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -128,7 +130,11 @@ export const CheckboxesSection = React.memo(() => {
                   Size + Color
                 </Typography>
                 <Stack spacing={1}>
-                  <Stack direction="row" spacing={1} alignItems="center">
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Typography
                       variant="caption"
                       color="text.secondary"
@@ -148,9 +154,7 @@ export const CheckboxesSection = React.memo(() => {
                   <Stack
                     direction="row"
                     spacing={1}
-                    alignItems="center"
-                    flexWrap="wrap"
-                    sx={{ gap: 1 }}
+                    sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}
                   >
                     <Typography
                       variant="caption"
