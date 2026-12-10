@@ -180,7 +180,7 @@ export default function WileyCopyEditorPage() {
         active: false,
       },
     ],
-    [],
+    []
   );
 
   useHeaderConfig({ hideHeader: true });
@@ -188,7 +188,7 @@ export default function WileyCopyEditorPage() {
 
   const slaBreachedCount = React.useMemo(
     () => workQueueRows.filter((row) => row.status === "overdue").length,
-    [],
+    []
   );
 
   const visibleRows = React.useMemo(() => {
@@ -266,7 +266,7 @@ export default function WileyCopyEditorPage() {
         ),
       },
     ],
-    [],
+    []
   );
 
   return (
@@ -275,12 +275,14 @@ export default function WileyCopyEditorPage() {
         <Container maxWidth={false}>
           <Stack
             direction="row"
-            alignItems="center"
-            justifyContent="space-between"
-            sx={{ minHeight: 64 }}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              minHeight: 64,
+            }}
             spacing={2}
           >
-            <Stack direction="row" alignItems="center" spacing={2}>
+            <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
               <Typography variant="h6" component="p">
                 WILEY
               </Typography>
@@ -334,7 +336,7 @@ export default function WileyCopyEditorPage() {
               </List>
             </Stack>
 
-            <Stack direction="row" alignItems="center" spacing={3}>
+            <Stack direction="row" spacing={3} sx={{ alignItems: "center" }}>
               <Badge badgeContent={2} color="error">
                 <NotificationsNoneOutlinedIcon />
               </Badge>
@@ -354,7 +356,11 @@ export default function WileyCopyEditorPage() {
             <Tab label="All Active" />
             <Tab
               label={
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{ alignItems: "center" }}
+                >
                   <Typography component="span" variant="inherit">
                     SLA Breached
                   </Typography>

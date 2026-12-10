@@ -8,7 +8,7 @@ import {
   Tooltip,
   Paper,
 } from "@mui/material";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 
 interface MetricsWidgetProps {
   submittedCount: number;

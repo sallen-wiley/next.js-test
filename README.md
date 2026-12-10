@@ -35,7 +35,7 @@ git push origin preview
 Full branch, remote, and hosting rules: **[Git remotes and deployment](docs/development/git-remotes-and-deployment.md)**.
 ## Features
 
-- **Material-UI v7**: Latest version with emotion styling
+- **Material-UI v9**: Latest version with emotion styling
 - **Multiple Themes**: 6 custom themes (Default, Sage, Research Exchange, Wiley, Wiley2025, Phenom) with dynamic switching
 - **Light/Dark Mode**: Full color mode support across all themes
 - **Supabase Integration**: PostgreSQL database with authentication and RBAC (configurable)
@@ -128,6 +128,26 @@ This uses the same browser and server options above. It requires the development
 server's `NEXT_PUBLIC_SUPABASE_URL` in the environment or `.env.local`/`.env`,
 but mocks the session and all Supabase requests; no real account or data is used.
 It verifies the Phenom page default and switching all themes in light/dark mode.
+
+To check every app page for runtime exceptions and browser console errors, start
+the development server and run:
+
+```powershell
+$env:PLAYWRIGHT_BROWSER_CHANNEL = "msedge"
+npm run test:routes
+```
+
+Set `ROUTE_TEST_URL` to test a server at a different URL.
+Each route uses an isolated browser context so React's warning deduplication
+cannot hide the same invalid prop warning on another page. Dynamic route
+parameters use `sample`; this smoke check does not replace authenticated or
+populated-data interaction tests.
+
+MUI v9 styling uses `sx` rather than legacy system props. Keep existing layout
+and typography values when migrating and merge them into any existing `sx`.
+Component customizations use `slotProps`, including `input` for TextField
+adornments and `paper` for Select menu paper. Autocomplete chip customization
+uses `renderValue` with `getItemProps`.
 
 ## Available Scripts
 

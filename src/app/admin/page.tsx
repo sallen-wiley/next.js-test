@@ -20,7 +20,7 @@ import ArticleIcon from "@mui/icons-material/Article";
 import PsychologyIcon from "@mui/icons-material/Psychology";
 import GroupsIcon from "@mui/icons-material/Groups";
 import DescriptionIcon from "@mui/icons-material/Description";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import MailOutlineIcon from "@mui/icons-material/MailOutlineOutlined";
 import QueueIcon from "@mui/icons-material/Queue";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import ReportProblemIcon from "@mui/icons-material/ReportProblem";
@@ -33,26 +33,26 @@ import Link from "next/link";
 // Lazy load manager components for better performance
 const UserManagement = lazy(() => import("@/components/auth/UserManagement"));
 const ManuscriptUserManager = lazy(
-  () => import("@/components/auth/ManuscriptUserManager"),
+  () => import("@/components/auth/ManuscriptUserManager")
 );
 const ReviewerMatchManager = lazy(
-  () => import("@/components/auth/ReviewerMatchManager"),
+  () => import("@/components/auth/ReviewerMatchManager")
 );
 const ReviewerManager = lazy(() => import("@/components/auth/ReviewerManager"));
 const ManuscriptManager = lazy(
-  () => import("@/components/auth/ManuscriptManager"),
+  () => import("@/components/auth/ManuscriptManager")
 );
 const ReviewInvitationManager = lazy(
-  () => import("@/components/auth/ReviewInvitationManager"),
+  () => import("@/components/auth/ReviewInvitationManager")
 );
 const InvitationQueueManager = lazy(
-  () => import("@/components/auth/InvitationQueueManager"),
+  () => import("@/components/auth/InvitationQueueManager")
 );
 const PublicationsManager = lazy(
-  () => import("@/components/auth/PublicationsManager"),
+  () => import("@/components/auth/PublicationsManager")
 );
 const RetractionsManager = lazy(
-  () => import("@/components/auth/RetractionsManager"),
+  () => import("@/components/auth/RetractionsManager")
 );
 
 const DRAWER_WIDTH = 280;
@@ -77,7 +77,7 @@ const AdminSidebar = memo(
         }}
       >
         <Box sx={{ p: 2, borderBottom: 1, borderColor: "divider" }}>
-          <Typography variant="h6" fontWeight={600}>
+          <Typography variant="h6" sx={{ fontWeight: 600 }}>
             Admin Tools
           </Typography>
         </Box>
@@ -182,7 +182,7 @@ const AdminSidebar = memo(
         </List>
       </Paper>
     );
-  },
+  }
 );
 
 AdminSidebar.displayName = "AdminSidebar";

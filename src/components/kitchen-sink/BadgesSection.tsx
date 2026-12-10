@@ -45,7 +45,7 @@ export const BadgesSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -56,7 +56,12 @@ export const BadgesSection = React.memo(() => {
               Count + Dot Patterns
             </Typography>
 
-            <Stack direction="row" spacing={3} alignItems="center" useFlexGap>
+            <Stack
+              direction="row"
+              spacing={3}
+              useFlexGap
+              sx={{ alignItems: "center" }}
+            >
               <Badge badgeContent={4} color="primary">
                 <MailIcon />
               </Badge>
@@ -82,7 +87,12 @@ export const BadgesSection = React.memo(() => {
               Avatar + IconButton
             </Typography>
 
-            <Stack direction="row" spacing={3} alignItems="center" useFlexGap>
+            <Stack
+              direction="row"
+              spacing={3}
+              useFlexGap
+              sx={{ alignItems: "center" }}
+            >
               <Badge
                 overlap="circular"
                 anchorOrigin={{ vertical: "bottom", horizontal: "right" }}

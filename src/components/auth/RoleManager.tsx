@@ -87,7 +87,7 @@ export default function RoleManager() {
         setSuccess(`Role updated successfully to ${newRole}`);
         // Only update local state if database update succeeded
         setProfiles(
-          profiles.map((p) => (p.id === userId ? { ...p, role: newRole } : p)),
+          profiles.map((p) => (p.id === userId ? { ...p, role: newRole } : p))
         );
       }
     } catch (err) {
@@ -95,7 +95,7 @@ export default function RoleManager() {
       setError(
         `Failed to update role: ${
           err instanceof Error ? err.message : "Unknown error"
-        }`,
+        }`
       );
     }
   };
@@ -135,9 +135,9 @@ export default function RoleManager() {
       profile={profileFromHook}
     >
       <Box sx={{ p: 3 }}>
-        <Stack direction="row" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 3 }}>
           <Box>
-            <Typography variant="h5" fontWeight={600}>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               User Role Management
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -192,7 +192,10 @@ export default function RoleManager() {
                       >
                         <PersonIcon color="action" />
                         <Box>
-                          <Typography variant="body2" fontWeight="medium">
+                          <Typography
+                            variant="body2"
+                            sx={{ fontWeight: "medium" }}
+                          >
                             {profile.full_name || "Unnamed User"}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
@@ -220,7 +223,7 @@ export default function RoleManager() {
                           onChange={(e) =>
                             updateUserRole(
                               profile.id,
-                              e.target.value as UserRole,
+                              e.target.value as UserRole
                             )
                           }
                         >
@@ -233,7 +236,7 @@ export default function RoleManager() {
                               >
                                 {def.name}
                               </MenuItem>
-                            ),
+                            )
                           )}
                         </Select>
                       </FormControl>

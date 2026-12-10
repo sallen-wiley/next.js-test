@@ -69,7 +69,11 @@ export function CurrentWorkload({ reviewer }: MetricsSectionProps) {
         </Grid>
         <Grid size={{ xs: 6, sm: 3 }}>
           <Paper sx={{ p: 1.5 }}>
-            <Stack direction="row" spacing={0.5} alignItems="baseline">
+            <Stack
+              direction="row"
+              spacing={0.5}
+              sx={{ alignItems: "baseline" }}
+            >
               <Typography variant="subtitle1">
                 {reviewer.total_invitations || 0}
               </Typography>

@@ -105,7 +105,7 @@ export default function ManuscriptManager() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [editingManuscript, setEditingManuscript] = useState<Manuscript | null>(
-    null,
+    null
   );
   const [deletingManuscript, setDeletingManuscript] =
     useState<Manuscript | null>(null);
@@ -345,9 +345,9 @@ export default function ManuscriptManager() {
       profile={profile}
     >
       <Box>
-        <Stack direction="row" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 3 }}>
           <Box>
-            <Typography variant="h5" fontWeight={600}>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               Manuscript Database
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -467,7 +467,7 @@ export default function ManuscriptManager() {
                     </TableCell>
                     <TableCell>
                       {new Date(
-                        manuscript.submission_date,
+                        manuscript.submission_date
                       ).toLocaleDateString()}
                     </TableCell>
                     <TableCell>
@@ -667,7 +667,7 @@ export default function ManuscriptManager() {
                       }
                       return selected
                         .map(
-                          (tag) => tag.charAt(0).toUpperCase() + tag.slice(1),
+                          (tag) => tag.charAt(0).toUpperCase() + tag.slice(1)
                         )
                         .join(", ");
                     }}
@@ -699,7 +699,7 @@ export default function ManuscriptManager() {
                   }
                   required
                   fullWidth
-                  inputProps={{ min: 1, step: 1 }}
+                  slotProps={{ htmlInput: { min: 1, step: 1 } }}
                   helperText="Manuscript version number (e.g., 1 for initial submission, 2 for first revision)"
                 />
 
@@ -739,7 +739,7 @@ export default function ManuscriptManager() {
                   }
                   required
                   fullWidth
-                  InputLabelProps={{ shrink: true }}
+                  slotProps={{ inputLabel: { shrink: true } }}
                 />
 
                 <TextField

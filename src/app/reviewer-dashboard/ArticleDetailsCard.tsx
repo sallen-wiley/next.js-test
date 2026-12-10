@@ -91,15 +91,13 @@ export function ArticleDetailsCard({
         {/* Top row: ID, tags, status badges - ALWAYS VISIBLE */}
         <Stack
           direction="row"
-          justifyContent="space-between"
-          alignItems="flex-start"
           spacing={2}
+          sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
         >
           <Stack
             direction="row"
             spacing={1}
-            alignItems="center"
-            flexWrap="wrap"
+            sx={{ alignItems: "center", flexWrap: "wrap" }}
           >
             <Typography variant="subtitle2" color="text.secondary">
               ID {id}
@@ -174,8 +172,8 @@ export function ArticleDetailsCard({
           <Typography
             variant="h5"
             color="text.secondary"
-            fontWeight={700}
             sx={{
+              fontWeight: 700,
               flex: 1,
               ...(collapsible &&
                 !expanded && {
@@ -198,8 +196,7 @@ export function ArticleDetailsCard({
             <Stack
               direction="row"
               spacing={0.5}
-              alignItems="center"
-              flexWrap="wrap"
+              sx={{ alignItems: "center", flexWrap: "wrap" }}
             >
               {authors.map((author, index) => (
                 <React.Fragment key={author}>
@@ -231,11 +228,15 @@ export function ArticleDetailsCard({
             </Stack>
 
             {/* Two-column metadata grid */}
-            <Grid container spacing={2}>
+            <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
               {/* Left column */}
               <Grid size={{ xs: 12, md: 6 }}>
                 <Stack spacing={1.5}>
-                  <Stack direction="row" spacing={0.5} alignItems="center">
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Typography variant="subtitle1" color="text.secondary">
                       Article Type
                     </Typography>
@@ -244,7 +245,11 @@ export function ArticleDetailsCard({
                     </Typography>
                   </Stack>
 
-                  <Stack direction="row" spacing={0.5} alignItems="center">
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{ alignItems: "center" }}
+                  >
                     <Typography variant="subtitle1" color="text.secondary">
                       Journal
                     </Typography>
@@ -259,7 +264,11 @@ export function ArticleDetailsCard({
               <Grid size={{ xs: 12, md: 6 }}>
                 <Stack spacing={1.5}>
                   {section && (
-                    <Stack direction="row" spacing={0.5} alignItems="center">
+                    <Stack
+                      direction="row"
+                      spacing={0.5}
+                      sx={{ alignItems: "center" }}
+                    >
                       <Typography variant="subtitle1" color="text.secondary">
                         Section
                       </Typography>
@@ -299,9 +308,13 @@ export function ArticleDetailsCard({
             gap: 2,
           }}
         >
-          <Stack direction="row" spacing={3} alignItems="center">
+          <Stack direction="row" spacing={3} sx={{ alignItems: "center" }}>
             {academicEditor && (
-              <Stack direction="row" spacing={0.5} alignItems="center">
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ alignItems: "center" }}
+              >
                 <Typography variant="subtitle1" color="text.secondary">
                   Academic Editor:
                 </Typography>
@@ -311,7 +324,7 @@ export function ArticleDetailsCard({
               </Stack>
             )}
           </Stack>
-          <Stack direction="row" spacing={0.5} alignItems="center">
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
             <Typography variant="subtitle1" color="text.secondary">
               Submitted on:
             </Typography>

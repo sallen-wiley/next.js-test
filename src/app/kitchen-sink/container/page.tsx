@@ -43,12 +43,12 @@ const allScenarios: ContainerScenario[] = maxWidthScenarios.flatMap(
         maxWidth,
         fixed,
         disableGutters,
-      })),
-    ),
+      }))
+    )
 );
 
 function resolveMaxWidth(
-  maxWidth: MaxWidthScenario,
+  maxWidth: MaxWidthScenario
 ): ContainerProps["maxWidth"] | undefined {
   return maxWidth;
 }
@@ -93,9 +93,8 @@ export default function ContainerShowcasePage() {
       <Container maxWidth="lg">
         <Stack
           direction={{ xs: "column", sm: "row" }}
-          justifyContent="space-between"
           spacing={2}
-          sx={{ mb: 1 }}
+          sx={{ justifyContent: "space-between", mb: 1 }}
         >
           <Typography
             variant="h4"

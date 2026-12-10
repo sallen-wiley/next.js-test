@@ -140,7 +140,7 @@ export default function DataIngestionPage() {
         (progress) => {
           setProgress(progress);
         },
-        selectedStatus, // Pass the selected status
+        selectedStatus // Pass the selected status
       );
 
       // If user selected, assign manuscript to user
@@ -191,7 +191,7 @@ export default function DataIngestionPage() {
       }
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "An unexpected error occurred",
+        err instanceof Error ? err.message : "An unexpected error occurred"
       );
     } finally {
       setIsProcessing(false);
@@ -214,7 +214,7 @@ export default function DataIngestionPage() {
       <Typography variant="h3" gutterBottom>
         Reviewer Data Ingestion
       </Typography>
-      <Typography variant="body1" color="text.secondary" paragraph>
+      <Typography variant="body1" color="text.secondary">
         Upload a JSON file containing manuscript and reviewer suggestions data.
         The system will automatically process and import the data into the
         database.
@@ -392,7 +392,7 @@ export default function DataIngestionPage() {
       {/* Error Alert */}
       {error && (
         <Alert severity="error" icon={<ErrorIcon />} sx={{ mt: 3 }}>
-          <Typography variant="body2" fontWeight="medium">
+          <Typography variant="body2" sx={{ fontWeight: "medium" }}>
             Error
           </Typography>
           <Typography variant="body2">{error}</Typography>
@@ -406,7 +406,11 @@ export default function DataIngestionPage() {
           icon={<CheckCircleIcon />}
           sx={{ mt: 3 }}
         >
-          <Typography variant="body2" fontWeight="medium" gutterBottom>
+          <Typography
+            variant="body2"
+            sx={{ fontWeight: "medium" }}
+            gutterBottom
+          >
             Ingestion Complete
           </Typography>
           <Button
@@ -423,32 +427,32 @@ export default function DataIngestionPage() {
             <ListItem disablePadding>
               <ListItemText
                 primary={`Manuscripts: ${stats.manuscriptsProcessed}`}
-                primaryTypographyProps={{ variant: "body2" }}
+                slotProps={{ primary: { variant: "body2" } }}
               />
             </ListItem>
             <ListItem disablePadding>
               <ListItemText
                 primary={`Reviewers: ${stats.reviewersProcessed}`}
-                primaryTypographyProps={{ variant: "body2" }}
+                slotProps={{ primary: { variant: "body2" } }}
               />
             </ListItem>
             <ListItem disablePadding>
               <ListItemText
                 primary={`Matches: ${stats.matchesCreated}`}
-                primaryTypographyProps={{ variant: "body2" }}
+                slotProps={{ primary: { variant: "body2" } }}
               />
             </ListItem>
             <ListItem disablePadding>
               <ListItemText
                 primary={`Publications: ${stats.publicationsInserted}`}
-                primaryTypographyProps={{ variant: "body2" }}
+                slotProps={{ primary: { variant: "body2" } }}
               />
             </ListItem>
             {stats.retractionsInserted > 0 && (
               <ListItem disablePadding>
                 <ListItemText
                   primary={`Retractions: ${stats.retractionsInserted}`}
-                  primaryTypographyProps={{ variant: "body2" }}
+                  slotProps={{ primary: { variant: "body2" } }}
                 />
               </ListItem>
             )}
@@ -459,7 +463,7 @@ export default function DataIngestionPage() {
               <Divider sx={{ my: 1 }} />
               <Typography
                 variant="body2"
-                fontWeight="medium"
+                sx={{ fontWeight: "medium" }}
                 color="error"
                 gutterBottom
               >
@@ -482,9 +486,7 @@ export default function DataIngestionPage() {
         <Typography variant="h6" gutterBottom>
           File Format
         </Typography>
-        <Typography variant="body2" paragraph>
-          The JSON file should contain:
-        </Typography>
+        <Typography variant="body2">The JSON file should contain:</Typography>
         <Box component="pre" sx={{ fontSize: "0.75rem", overflow: "auto" }}>
           {`{
   "manuscriptData": {

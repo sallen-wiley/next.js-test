@@ -54,7 +54,7 @@ export default function UserManagement() {
   const [newUserPassword, setNewUserPassword] = useState("");
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [userToDelete, setUserToDelete] = useState<UserProfileWithAuth | null>(
-    null,
+    null
   );
   const {
     loading: permissionsLoading,
@@ -77,7 +77,7 @@ export default function UserManagement() {
           setError("Session expired. Please sign out and sign back in.");
         } else {
           setError(
-            `Failed to load users: ${errorData.error || response.statusText}`,
+            `Failed to load users: ${errorData.error || response.statusText}`
           );
         }
         setLoading(false);
@@ -95,7 +95,7 @@ export default function UserManagement() {
           err.message.includes("Invalid Refresh Token"))
       ) {
         setError(
-          "Session expired. Please sign out and sign back in to continue.",
+          "Session expired. Please sign out and sign back in to continue."
         );
       } else {
         setError("Failed to load user profiles");
@@ -123,10 +123,10 @@ export default function UserManagement() {
         setError("No rows were updated. Check permissions or policies.");
       } else {
         setSuccess(
-          `Role updated successfully to ${ROLE_DEFINITIONS[newRole].name}`,
+          `Role updated successfully to ${ROLE_DEFINITIONS[newRole].name}`
         );
         setProfiles(
-          profiles.map((p) => (p.id === userId ? { ...p, role: newRole } : p)),
+          profiles.map((p) => (p.id === userId ? { ...p, role: newRole } : p))
         );
       }
     } catch (err) {
@@ -134,7 +134,7 @@ export default function UserManagement() {
       setError(
         `Failed to update role: ${
           err instanceof Error ? err.message : "Unknown error"
-        }`,
+        }`
       );
     }
   };
@@ -158,7 +158,7 @@ export default function UserManagement() {
         setError(`Failed to create user: ${error.message}`);
       } else {
         setSuccess(
-          `User created: ${newUserEmail} with password: ${newUserPassword}`,
+          `User created: ${newUserEmail} with password: ${newUserPassword}`
         );
         setNewUserEmail("");
         setNewUserPassword("");
@@ -179,7 +179,7 @@ export default function UserManagement() {
 
   const toggleEmailConfirmation = async (
     userId: string,
-    currentStatus: boolean,
+    currentStatus: boolean
   ) => {
     setError(null);
     setSuccess(null);
@@ -294,9 +294,9 @@ export default function UserManagement() {
       profile={profileFromHook}
     >
       <Box>
-        <Stack direction="row" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 3 }}>
           <Box>
-            <Typography variant="h5" fontWeight={600}>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               User Management
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -379,7 +379,10 @@ export default function UserManagement() {
                         >
                           <PersonIcon color="action" />
                           <Box>
-                            <Typography variant="body2" fontWeight="medium">
+                            <Typography
+                              variant="body2"
+                              sx={{ fontWeight: "medium" }}
+                            >
                               {profile.full_name || "Unnamed User"}
                             </Typography>
                             <Typography
@@ -446,7 +449,7 @@ export default function UserManagement() {
                               onClick={() =>
                                 toggleEmailConfirmation(
                                   profile.id,
-                                  !!profile.email_confirmed_at,
+                                  !!profile.email_confirmed_at
                                 )
                               }
                             >
@@ -467,7 +470,7 @@ export default function UserManagement() {
                             onChange={(e) =>
                               updateUserRole(
                                 profile.id,
-                                e.target.value as UserRole,
+                                e.target.value as UserRole
                               )
                             }
                           >
@@ -480,7 +483,7 @@ export default function UserManagement() {
                                 >
                                   {def.name}
                                 </MenuItem>
-                              ),
+                              )
                             )}
                           </Select>
                         </FormControl>
@@ -528,7 +531,7 @@ export default function UserManagement() {
                     borderRadius: 1,
                   }}
                 >
-                  <Typography variant="body2" fontWeight="medium">
+                  <Typography variant="body2" sx={{ fontWeight: "medium" }}>
                     {userToDelete.full_name || "Unnamed User"}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">

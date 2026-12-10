@@ -10,7 +10,7 @@ import {
   Button,
   Grid,
 } from "@mui/material";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import MailOutlineIcon from "@mui/icons-material/MailOutlineOutlined";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import OpenInFullIcon from "@mui/icons-material/OpenInFull";
@@ -82,12 +82,16 @@ function ReviewerCard({
     >
       {/* Top content as 2 columns */}
       <Box sx={{ p: 2 }}>
-        <Grid container spacing={2} alignItems="flex-start">
+        <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
           {/* Column 1: Chips + Nested Grid (Reviewer Details + Stats) */}
           <Grid size={{ xs: 12, md: "grow" }}>
             <Stack spacing={1.5} sx={{ minWidth: 0 }}>
               {/* Row 1: Chips */}
-              <Stack direction="row" spacing={0.75} alignItems="center">
+              <Stack
+                direction="row"
+                spacing={0.75}
+                sx={{ alignItems: "center" }}
+              >
                 {reviewer.published_in_journal && (
                   <Tooltip title="Has published in this journal">
                     <Chip
@@ -118,34 +122,34 @@ function ReviewerCard({
                   }}
                 />
               </Stack>
-              {reviewer.searchMatchReasons && reviewer.searchMatchReasons.length > 0 && (
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  sx={{
-                    overflow: "hidden",
-                    display: "-webkit-box",
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: "vertical",
-                  }}
-                >
-                  <Box component="span" fontWeight={700}>
-                    Matched on:
-                  </Box>{" "}
-                  {reviewer.searchMatchReasons.join(" • ")}
-                </Typography>
-              )}
+              {reviewer.searchMatchReasons &&
+                reviewer.searchMatchReasons.length > 0 && (
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{
+                      overflow: "hidden",
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                    }}
+                  >
+                    <Box component="span" sx={{ fontWeight: 700 }}>
+                      Matched on:
+                    </Box>{" "}
+                    {reviewer.searchMatchReasons.join(" • ")}
+                  </Typography>
+                )}
 
               {/* Row 2: Nested Grid - Reviewer Details + Metrics */}
-              <Grid container spacing={2} alignItems="flex-start">
+              <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
                 {/* Reviewer Details */}
                 <Grid size={{ xs: 12, md: "grow" }}>
                   <Stack spacing={0.5} sx={{ minWidth: 0 }}>
                     <Stack
                       direction="row"
                       spacing={1}
-                      alignItems="center"
-                      sx={{ minWidth: 0 }}
+                      sx={{ alignItems: "center", minWidth: 0 }}
                     >
                       <Typography variant="h6" noWrap>
                         {reviewer.name}
@@ -180,8 +184,7 @@ function ReviewerCard({
                     <Stack
                       direction="row"
                       spacing={0.75}
-                      alignItems="center"
-                      sx={{ minWidth: 0 }}
+                      sx={{ alignItems: "center", minWidth: 0 }}
                     >
                       <Typography variant="body1" color="text.secondary" noWrap>
                         {reviewer.email}
@@ -216,19 +219,19 @@ function ReviewerCard({
                 <Grid size={{ xs: 12, md: "grow" }}>
                   <Stack sx={{ minWidth: 0 }}>
                     <Typography variant="body1" color="text.secondary">
-                      <Box component="span" fontWeight={700}>
+                      <Box component="span" sx={{ fontWeight: 700 }}>
                         Currently reviewing:
                       </Box>{" "}
                       {reviewer.currently_reviewing || 0}
                     </Typography>
                     <Typography variant="body1" color="text.secondary">
-                      <Box component="span" fontWeight={700}>
+                      <Box component="span" sx={{ fontWeight: 700 }}>
                         Pending invitations:
                       </Box>{" "}
                       {reviewer.current_review_load || 0}
                     </Typography>
                     <Typography variant="body1" color="text.secondary">
-                      <Box component="span" fontWeight={700}>
+                      <Box component="span" sx={{ fontWeight: 700 }}>
                         Complete reviews:
                       </Box>{" "}
                       {reviewer.completed_reviews || 0}
@@ -258,9 +261,11 @@ function ReviewerCard({
           {/* Column 2: Open Profile action (auto width) */}
           <Grid
             size={{ xs: "auto", md: "auto" }}
-            display="flex"
-            justifyContent={{ xs: "flex-start", md: "flex-end" }}
-            alignItems="flex-start"
+            sx={{
+              justifyContent: { xs: "flex-start", md: "flex-end" },
+              display: "flex",
+              alignItems: "flex-start",
+            }}
           >
             <Button
               variant="text"
@@ -294,7 +299,7 @@ function ReviewerCard({
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="body1" color="text.secondary">
-            <Box component="span" fontWeight={700}>
+            <Box component="span" sx={{ fontWeight: 700 }}>
               Relevant keywords:
             </Box>{" "}
             {reviewer.expertise_areas.slice(0, 5).join("; ")}
@@ -302,7 +307,7 @@ function ReviewerCard({
           </Typography>
         </Box>
 
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Button
             size="small"
             color="secondary"

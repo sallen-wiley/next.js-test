@@ -30,7 +30,11 @@ function ClickableCard({ href, title, description }: ClickableCardProps) {
           {title}
         </Typography>
         {description && (
-          <Typography variant="caption" display="block" color="text.secondary">
+          <Typography
+            variant="caption"
+            sx={{ display: "block" }}
+            color="text.secondary"
+          >
             {description}
           </Typography>
         )}

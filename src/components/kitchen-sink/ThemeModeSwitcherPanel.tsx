@@ -108,10 +108,10 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
   const { applyAppearance } = useAppearanceController();
 
   const [themeAnchorEl, setThemeAnchorEl] = React.useState<HTMLElement | null>(
-    null,
+    null
   );
   const [modeAnchorEl, setModeAnchorEl] = React.useState<HTMLElement | null>(
-    null,
+    null
   );
 
   const resolvedMode = (mode ?? "system") as ColorMode;
@@ -170,7 +170,7 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               onClick={() => {
                 applyAppearance(
                   { theme: themeName },
-                  { syncUrl: true, pinParams: true },
+                  { syncUrl: true, pinParams: true }
                 );
                 setThemeAnchorEl(null);
               }}
@@ -189,7 +189,9 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               <ListItemText
                 primary={meta.label}
                 secondary={meta.description}
-                slotProps={{ primary: { fontWeight: isSelected ? 600 : 400 } }}
+                slotProps={{
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
+                }}
               />
               {isSelected && (
                 <CheckIcon sx={{ color: "primary.main", ml: 1 }} />
@@ -214,7 +216,7 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               onClick={() => {
                 applyAppearance(
                   { mode: modeName },
-                  { syncUrl: true, pinParams: true },
+                  { syncUrl: true, pinParams: true }
                 );
                 setModeAnchorEl(null);
               }}
@@ -224,7 +226,9 @@ export const ThemeModeSwitcherPanel = React.memo(() => {
               <ListItemText
                 primary={meta.label}
                 secondary={meta.description}
-                slotProps={{ primary: { fontWeight: isSelected ? 600 : 400 } }}
+                slotProps={{
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
+                }}
               />
               {isSelected && (
                 <CheckIcon sx={{ color: "primary.main", ml: 1 }} />

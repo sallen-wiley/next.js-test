@@ -248,8 +248,7 @@ export default function PaletteLoadDialog({
                     <Stack
                       direction="row"
                       spacing={1}
-                      alignItems="center"
-                      sx={{ mb: 0.5 }}
+                      sx={{ alignItems: "center", mb: 0.5 }}
                     >
                       <Typography variant="body1">{preset.name}</Typography>
                       <Chip
@@ -344,8 +343,7 @@ export default function PaletteLoadDialog({
                     <Stack
                       direction="row"
                       spacing={1}
-                      alignItems="center"
-                      sx={{ mb: 0.5 }}
+                      sx={{ alignItems: "center", mb: 0.5 }}
                     >
                       <Typography variant="body1">{palette.name}</Typography>
                       {palette.is_public && (
@@ -382,7 +380,7 @@ export default function PaletteLoadDialog({
                         component="span"
                         direction="row"
                         spacing={0.5}
-                        alignItems="center"
+                        sx={{ alignItems: "center" }}
                       >
                         <Typography
                           component="span"
@@ -455,12 +453,14 @@ export default function PaletteLoadDialog({
               onChange={(e) => setSearchTerm(e.target.value)}
               size="small"
               fullWidth
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon />
-                  </InputAdornment>
-                ),
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon />
+                    </InputAdornment>
+                  ),
+                },
               }}
             />
 

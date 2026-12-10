@@ -9,7 +9,7 @@ import {
   Button,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/CloseRounded";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlineOutlined";
 import TextField from "@mui/material/TextField";
 import MinimizeRoundedIcon from "@mui/icons-material/MinimizeRounded";
 
@@ -50,9 +50,13 @@ const LiveChat = ({ onClose }: { onClose: () => void }) => {
             minHeight: 56,
           }}
         >
-          <Stack direction="row" alignItems="center" spacing={1}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
             <ChatBubbleOutlineIcon fontSize="small" />
-            <Typography variant="subtitle1" fontWeight={600} component="span">
+            <Typography
+              variant="subtitle1"
+              sx={{ fontWeight: 600 }}
+              component="span"
+            >
               Live Chat
             </Typography>
           </Stack>
@@ -86,7 +90,11 @@ const LiveChat = ({ onClose }: { onClose: () => void }) => {
                 minHeight: 120,
               }}
             >
-              <Stack direction="row" spacing={2} alignItems="flex-start">
+              <Stack
+                direction="row"
+                spacing={2}
+                sx={{ alignItems: "flex-start" }}
+              >
                 <Avatar sx={{ bgcolor: "primary.main", width: 32, height: 32 }}>
                   W
                 </Avatar>

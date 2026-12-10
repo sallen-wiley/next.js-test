@@ -2,7 +2,7 @@
 "use client";
 import * as React from "react";
 import { Box, Typography, Tooltip, IconButton } from "@mui/material";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 
 interface DefaultSuggestionsHeaderProps {
   count: number;

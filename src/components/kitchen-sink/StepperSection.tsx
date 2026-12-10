@@ -59,12 +59,12 @@ export const StepperSection = React.memo(() => {
 
   const isLinearOptionalStep = React.useCallback(
     (step: number) => step === 1,
-    [],
+    []
   );
 
   const isLinearStepSkipped = React.useCallback(
     (step: number) => linearSkipped.has(step),
-    [linearSkipped],
+    [linearSkipped]
   );
 
   const handleLinearNext = React.useCallback(() => {
@@ -189,7 +189,7 @@ export const StepperSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -236,8 +236,7 @@ export const StepperSection = React.memo(() => {
                 {linearActiveStep === horizontalSteps.length ? (
                   <Stack
                     direction="row"
-                    justifyContent="space-between"
-                    sx={{ mt: 2 }}
+                    sx={{ justifyContent: "space-between", mt: 2 }}
                   >
                     <Typography variant="body2">
                       All steps completed - you&apos;re finished.
@@ -292,8 +291,7 @@ export const StepperSection = React.memo(() => {
                 {allNonLinearStepsCompleted ? (
                   <Stack
                     direction="row"
-                    justifyContent="space-between"
-                    sx={{ mt: 2 }}
+                    sx={{ justifyContent: "space-between", mt: 2 }}
                   >
                     <Typography variant="body2">
                       All steps completed - you&apos;re finished.
@@ -304,8 +302,7 @@ export const StepperSection = React.memo(() => {
                   <Stack
                     direction="row"
                     spacing={1}
-                    alignItems="center"
-                    sx={{ mt: 2 }}
+                    sx={{ alignItems: "center", mt: 2 }}
                   >
                     <Button
                       color="inherit"

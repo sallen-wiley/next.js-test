@@ -45,9 +45,8 @@ export default function MockDesignPage() {
       <Container maxWidth="lg">
         <Stack
           direction={{ xs: "column", sm: "row" }}
-          justifyContent="space-between"
           spacing={2}
-          sx={{ mb: 1 }}
+          sx={{ justifyContent: "space-between", mb: 1 }}
         >
           <Typography
             variant="h4"
@@ -74,12 +73,15 @@ export default function MockDesignPage() {
           <Stack
             direction={{ xs: "column", md: "row" }}
             spacing={3}
-            alignItems="flex-start"
+            sx={{ alignItems: "flex-start" }}
           >
             <Stack
               spacing={3}
-              alignItems="center"
-              sx={{ width: { xs: "100%", md: 300 }, flexShrink: 0 }}
+              sx={{
+                alignItems: "center",
+                width: { xs: "100%", md: 300 },
+                flexShrink: 0,
+              }}
             >
               <Button color="primary" size="large" variant="contained">
                 I am a button

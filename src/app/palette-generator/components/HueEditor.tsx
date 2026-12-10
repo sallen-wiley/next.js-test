@@ -70,7 +70,7 @@ export default function HueEditor({
   const suggestedColorName = useMemo(
     () => getColorName(medianShade?.hsv || { h: 0, s: 0, v: 50 }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [medianShade?.color], // Use color as dependency since it's always synced from HSV
+    [medianShade?.color] // Use color as dependency since it's always synced from HSV
   );
 
   const updateShade = React.useCallback(
@@ -78,11 +78,11 @@ export default function HueEditor({
       // Use functional update to get current state and avoid stale closures
       onUpdate((currentHue) => ({
         shades: currentHue.shades.map((shade) =>
-          shade.id === shadeId ? { ...shade, ...updates } : shade,
+          shade.id === shadeId ? { ...shade, ...updates } : shade
         ),
       }));
     },
-    [onUpdate],
+    [onUpdate]
   );
 
   const handleConfigChange = (newConfig: ShadeConfiguration[]) => {
@@ -91,7 +91,7 @@ export default function HueEditor({
       // Try to find corresponding old shade by proportional index
       const oldIndex = Math.round(
         (newIndex / Math.max(1, newConfig.length - 1)) *
-          Math.max(1, hue.shades.length - 1),
+          Math.max(1, hue.shades.length - 1)
       );
       const oldShade = hue.shades[oldIndex];
 
@@ -126,15 +126,18 @@ export default function HueEditor({
     <Box sx={{ mb: 4 }}>
       <Stack
         direction="row"
-        justifyContent="space-between"
-        alignItems="center"
-        sx={{ mb: 3, flexWrap: "wrap", gap: 2 }}
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center",
+          mb: 3,
+          flexWrap: "wrap",
+          gap: 2,
+        }}
       >
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={2}
-          alignItems="start"
-          sx={{ flexWrap: "wrap" }}
+          sx={{ alignItems: "start", flexWrap: "wrap" }}
         >
           <TextField
             label="Hue Name"

@@ -279,7 +279,7 @@ export const FabThemeSwitcher: React.FC = () => {
                 primary={meta.label}
                 secondary={meta.description}
                 slotProps={{
-                  primary: { fontWeight: isSelected ? 600 : 400 },
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
                 }}
               />
               {isSelected && <Check sx={{ color: "primary.main", ml: 1 }} />}
@@ -323,7 +323,7 @@ export const FabThemeSwitcher: React.FC = () => {
                 primary={meta.label}
                 secondary={meta.description}
                 slotProps={{
-                  primary: { fontWeight: isSelected ? 600 : 400 },
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
                 }}
               />
               {isSelected && <Check sx={{ color: "primary.main", ml: 1 }} />}
@@ -378,7 +378,7 @@ export const FabThemeSwitcher: React.FC = () => {
                 primary={meta.label}
                 secondary={meta.description}
                 slotProps={{
-                  primary: { fontWeight: isSelected ? 600 : 400 },
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
                 }}
               />
               {isSelected && <Check sx={{ color: "primary.main", ml: 1 }} />}

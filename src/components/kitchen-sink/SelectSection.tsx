@@ -32,10 +32,12 @@ const people = [
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
 const menuProps = {
-  PaperProps: {
-    style: {
-      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250,
+  slotProps: {
+    paper: {
+      style: {
+        maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+        width: 250,
+      },
     },
   },
 };
@@ -55,7 +57,7 @@ export const SelectSection = React.memo(() => {
     (event: React.ChangeEvent<HTMLSelectElement>) => {
       setNativeAge(Number(event.target.value));
     },
-    [],
+    []
   );
 
   const handleMultipleChange = React.useCallback(
@@ -66,7 +68,7 @@ export const SelectSection = React.memo(() => {
 
       setPersonName(typeof value === "string" ? value.split(",") : value);
     },
-    [],
+    []
   );
 
   const handleGroupChange = React.useCallback((event: SelectChangeEvent) => {
@@ -111,7 +113,7 @@ export const SelectSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -135,8 +137,7 @@ export const SelectSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={2}
-                  flexWrap="wrap"
-                  sx={{ gap: 2 }}
+                  sx={{ gap: 2, flexWrap: "wrap" }}
                 >
                   <FormControl sx={{ minWidth: 160 }}>
                     <InputLabel id="kitchen-select-outlined-label">
@@ -194,11 +195,12 @@ export const SelectSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={2}
-                  flexWrap="wrap"
-                  sx={{ gap: 2 }}
+                  sx={{ gap: 2, flexWrap: "wrap" }}
                 >
                   <FormControl variant="filled" sx={{ minWidth: 160 }}>
-                    <InputLabel id="kitchen-select-filled-label">Age</InputLabel>
+                    <InputLabel id="kitchen-select-filled-label">
+                      Age
+                    </InputLabel>
                     <Select
                       labelId="kitchen-select-filled-label"
                       id="kitchen-select-filled"

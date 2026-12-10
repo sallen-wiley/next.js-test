@@ -49,7 +49,10 @@ figma.connect(
     },
 
     example: ({ tooltipTitle }) => (
-      <SpeedDialAction icon={<span />} tooltipTitle={tooltipTitle} />
+      <SpeedDialAction
+        icon={<span />}
+        slotProps={{ tooltip: { title: tooltipTitle } }}
+      />
     ),
 
     links: [

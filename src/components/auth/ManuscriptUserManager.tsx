@@ -97,7 +97,7 @@ export default function ManuscriptUserManager() {
     "editor" | "author" | "collaborator" | "reviewer"
   >("editor");
   const [editingAssignment, setEditingAssignment] = useState<Assignment | null>(
-    null,
+    null
   );
 
   const loadData = React.useCallback(async () => {
@@ -150,7 +150,7 @@ export default function ManuscriptUserManager() {
       await addUserToManuscript(
         selectedUserId,
         selectedManuscriptId,
-        selectedRole,
+        selectedRole
       );
       setSuccess("User successfully assigned to manuscript");
       setDialogOpen(false);
@@ -168,11 +168,11 @@ export default function ManuscriptUserManager() {
     userId: string,
     manuscriptId: string,
     userName: string,
-    manuscriptTitle: string,
+    manuscriptTitle: string
   ) => {
     if (
       !confirm(
-        `Are you sure you want to remove ${userName} from "${manuscriptTitle}"?`,
+        `Are you sure you want to remove ${userName} from "${manuscriptTitle}"?`
       )
     ) {
       return;
@@ -188,7 +188,7 @@ export default function ManuscriptUserManager() {
     } catch (err: unknown) {
       console.error("Error removing assignment:", err);
       setError(
-        err instanceof Error ? err.message : "Failed to remove assignment",
+        err instanceof Error ? err.message : "Failed to remove assignment"
       );
     }
   };
@@ -209,7 +209,7 @@ export default function ManuscriptUserManager() {
       await updateUserManuscriptRole(
         editingAssignment.user_id,
         editingAssignment.manuscript_id,
-        selectedRole,
+        selectedRole
       );
       setSuccess("Role updated successfully");
       setEditDialogOpen(false);
@@ -222,7 +222,7 @@ export default function ManuscriptUserManager() {
   };
 
   const getRoleColor = (
-    role: string,
+    role: string
   ): "primary" | "secondary" | "info" | "success" => {
     const roleConfig = MANUSCRIPT_ROLES.find((r) => r.value === role);
     return roleConfig?.color || "primary";
@@ -244,9 +244,9 @@ export default function ManuscriptUserManager() {
       profile={profile}
     >
       <Box>
-        <Stack direction="row" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 3 }}>
           <Box>
-            <Typography variant="h5" fontWeight={600}>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               User-Manuscript Assignments
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -309,7 +309,10 @@ export default function ManuscriptUserManager() {
                     <TableRow key={assignment.id}>
                       <TableCell>
                         <Box>
-                          <Typography variant="body2" fontWeight="medium">
+                          <Typography
+                            variant="body2"
+                            sx={{ fontWeight: "medium" }}
+                          >
                             {assignment.user_profiles.full_name ||
                               assignment.user_profiles.email}
                           </Typography>
@@ -384,7 +387,7 @@ export default function ManuscriptUserManager() {
                       </TableCell>
                       <TableCell>
                         {new Date(
-                          assignment.assigned_date,
+                          assignment.assigned_date
                         ).toLocaleDateString()}
                       </TableCell>
                       <TableCell align="right">
@@ -406,7 +409,7 @@ export default function ManuscriptUserManager() {
                                 assignment.manuscript_id,
                                 assignment.user_profiles.full_name ||
                                   assignment.user_profiles.email,
-                                assignment.manuscripts.title,
+                                assignment.manuscripts.title
                               )
                             }
                           >
@@ -522,7 +525,7 @@ export default function ManuscriptUserManager() {
                         | "editor"
                         | "author"
                         | "collaborator"
-                        | "reviewer",
+                        | "reviewer"
                     )
                   }
                   label="Role"
@@ -578,7 +581,7 @@ export default function ManuscriptUserManager() {
                           | "editor"
                           | "author"
                           | "collaborator"
-                          | "reviewer",
+                          | "reviewer"
                       )
                     }
                     label="Role"

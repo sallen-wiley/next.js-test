@@ -31,7 +31,7 @@ const getRatingLabelText = (value: number) =>
 
 export const RatingSection = React.memo(() => {
   const [controlledValue, setControlledValue] = React.useState<number | null>(
-    2,
+    2
   );
   const [hoverValue, setHoverValue] = React.useState(-1);
   const [customValue, setCustomValue] = React.useState<number | null>(3);
@@ -40,28 +40,28 @@ export const RatingSection = React.memo(() => {
     (_event: React.SyntheticEvent, newValue: number | null) => {
       setControlledValue(newValue);
     },
-    [],
+    []
   );
 
   const handleHoverChange = React.useCallback(
     (_event: React.SyntheticEvent, newValue: number | null) => {
       setControlledValue(newValue);
     },
-    [],
+    []
   );
 
   const handleHoverActiveChange = React.useCallback(
     (_event: React.SyntheticEvent, newHover: number) => {
       setHoverValue(newHover);
     },
-    [],
+    []
   );
 
   const handleCustomChange = React.useCallback(
     (_event: React.SyntheticEvent, newValue: number | null) => {
       setCustomValue(newValue);
     },
-    [],
+    []
   );
 
   const feedbackLabel =
@@ -99,7 +99,7 @@ export const RatingSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography

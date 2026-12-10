@@ -92,13 +92,13 @@ export default function DataCleanupPage() {
         manuscript.id!,
         (progress) => {
           setProgress(progress);
-        },
+        }
       );
 
       setAnalysis(result);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "An unexpected error occurred",
+        err instanceof Error ? err.message : "An unexpected error occurred"
       );
     } finally {
       setIsAnalyzing(false);
@@ -123,7 +123,7 @@ export default function DataCleanupPage() {
         reviewerIds,
         (progress) => {
           setProgress(progress);
-        },
+        }
       );
 
       setDeleteComplete(true);
@@ -131,7 +131,7 @@ export default function DataCleanupPage() {
       setIdentifier("");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "An unexpected error occurred",
+        err instanceof Error ? err.message : "An unexpected error occurred"
       );
     } finally {
       setIsDeleting(false);
@@ -158,7 +158,7 @@ export default function DataCleanupPage() {
       <Typography variant="h3" gutterBottom>
         Manuscript Data Cleanup
       </Typography>
-      <Typography variant="body1" color="text.secondary" paragraph>
+      <Typography variant="body1" color="text.secondary">
         Remove a manuscript and all related reviewer data from the database.
         This operation will reverse a data ingestion.
       </Typography>
@@ -207,7 +207,7 @@ export default function DataCleanupPage() {
       {/* Success */}
       {deleteComplete && (
         <Alert severity="success" sx={{ mb: 3 }}>
-          <Typography variant="body2" fontWeight="medium">
+          <Typography variant="body2" sx={{ fontWeight: "medium" }}>
             Cleanup Complete
           </Typography>
           <Typography variant="body2">
@@ -225,7 +225,7 @@ export default function DataCleanupPage() {
               <Typography variant="h6" gutterBottom>
                 Manuscript Found
               </Typography>
-              <Typography variant="body1" fontWeight="medium">
+              <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                 {analysis.manuscript.title}
               </Typography>
               <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
@@ -239,7 +239,7 @@ export default function DataCleanupPage() {
                   <Chip
                     label={`System: ${analysis.manuscript.system_id.substring(
                       0,
-                      8,
+                      8
                     )}...`}
                     size="small"
                   />
@@ -251,7 +251,11 @@ export default function DataCleanupPage() {
           {/* Shared Reviewers Warning */}
           {hasSharedReviewers && (
             <Alert severity="warning" icon={<WarningIcon />}>
-              <Typography variant="body2" fontWeight="medium" gutterBottom>
+              <Typography
+                variant="body2"
+                sx={{ fontWeight: "medium" }}
+                gutterBottom
+              >
                 ⚠️ Cross-Manuscript Impact Detected
               </Typography>
               <Typography variant="body2">
@@ -268,7 +272,7 @@ export default function DataCleanupPage() {
             <Typography variant="h6" gutterBottom>
               Deletion Impact
             </Typography>
-            <Grid container spacing={2}>
+            <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
               <Grid size={{ xs: 6, sm: 4 }}>
                 <Typography variant="body2" color="text.secondary">
                   Manuscripts
@@ -333,7 +337,7 @@ export default function DataCleanupPage() {
               <List dense>
                 {analysis.reviewers.map((reviewer, index) => {
                   const isShared = analysis.sharedReviewers.some(
-                    (sr) => sr.id === reviewer.id,
+                    (sr) => sr.id === reviewer.id
                   );
                   return (
                     <ListItem
@@ -347,7 +351,7 @@ export default function DataCleanupPage() {
                           <Stack
                             direction="row"
                             spacing={1}
-                            alignItems="center"
+                            sx={{ alignItems: "center" }}
                           >
                             <Typography variant="body2">
                               {index + 1}. {reviewer.name}
@@ -396,14 +400,14 @@ export default function DataCleanupPage() {
                       variant="outlined"
                       sx={{ p: 2, mb: 2 }}
                     >
-                      <Typography variant="body1" fontWeight="medium">
+                      <Typography variant="body1" sx={{ fontWeight: "medium" }}>
                         {reviewer.name}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
                         {reviewer.email}
                       </Typography>
                       <Divider sx={{ my: 1 }} />
-                      <Typography variant="body2" fontWeight="medium">
+                      <Typography variant="body2" sx={{ fontWeight: "medium" }}>
                         Also matched to:
                       </Typography>
                       <List dense>
@@ -463,12 +467,12 @@ export default function DataCleanupPage() {
               <ListItem>
                 <ListItemText
                   primary={`${analysis?.sharedReviewers.length} shared reviewers (affects other manuscripts)`}
-                  primaryTypographyProps={{ color: "error" }}
+                  slotProps={{ primary: { color: "error" } }}
                 />
               </ListItem>
             )}
           </List>
-          <DialogContentText color="error" fontWeight="medium">
+          <DialogContentText color="error" sx={{ fontWeight: "medium" }}>
             ⚠️ This action cannot be undone!
           </DialogContentText>
         </DialogContent>

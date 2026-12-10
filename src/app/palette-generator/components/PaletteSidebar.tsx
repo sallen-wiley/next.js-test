@@ -128,7 +128,7 @@ export default function PaletteSidebar({
   const [loadTab, setLoadTab] = useState<LoadTabValue>("my-palettes");
   const [myPalettes, setMyPalettes] = useState<UserPalette[]>([]);
   const [publicPalettes, setPublicPalettes] = useState<UserPaletteWithAuthor[]>(
-    [],
+    []
   );
   const [loadingPalettes, setLoadingPalettes] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -142,10 +142,10 @@ export default function PaletteSidebar({
 
   // Export section state
   const [exportMenuAnchor, setExportMenuAnchor] = useState<null | HTMLElement>(
-    null,
+    null
   );
   const [saveMenuAnchor, setSaveMenuAnchor] = useState<null | HTMLElement>(
-    null,
+    null
   );
 
   const localCurrentPaletteId = fromLocalPaletteId(currentPaletteId);
@@ -210,7 +210,7 @@ export default function PaletteSidebar({
           setLoadError(
             loadTab === "my-palettes" && !isAuthenticated
               ? "Sign in to load account palettes."
-              : err.message,
+              : err.message
           );
         } else {
           setLoadError("Failed to load palettes");
@@ -232,7 +232,7 @@ export default function PaletteSidebar({
 
   // Filter palettes by search term
   const filterPalettes = <T extends UserPalette | UserPaletteWithAuthor>(
-    palettes: T[],
+    palettes: T[]
   ): T[] => {
     if (!searchTerm.trim()) return palettes;
     const term = searchTerm.toLowerCase();
@@ -240,19 +240,19 @@ export default function PaletteSidebar({
       (p) =>
         p.name.toLowerCase().includes(term) ||
         p.description?.toLowerCase().includes(term) ||
-        ("author_name" in p && p.author_name?.toLowerCase().includes(term)),
+        ("author_name" in p && p.author_name?.toLowerCase().includes(term))
     );
   };
 
   const filterLocalDraftsBySearch = (
-    drafts: LocalPaletteDraft[],
+    drafts: LocalPaletteDraft[]
   ): LocalPaletteDraft[] => {
     if (!searchTerm.trim()) return drafts;
     const term = searchTerm.toLowerCase();
     return drafts.filter(
       (draft) =>
         draft.name.toLowerCase().includes(term) ||
-        draft.description?.toLowerCase().includes(term),
+        draft.description?.toLowerCase().includes(term)
     );
   };
 
@@ -366,7 +366,7 @@ export default function PaletteSidebar({
   const handleLoadPalette = (
     paletteData: HueSet[] | undefined,
     paletteId?: string,
-    paletteName?: string,
+    paletteName?: string
   ) => {
     if (!paletteData || !Array.isArray(paletteData)) {
       setLoadError("Invalid palette data");
@@ -377,7 +377,7 @@ export default function PaletteSidebar({
 
   const handleDeletePalette = async (
     paletteId: string,
-    event: React.MouseEvent,
+    event: React.MouseEvent
   ) => {
     event.stopPropagation();
 
@@ -426,7 +426,7 @@ export default function PaletteSidebar({
 
   const handleOpenRenameDialog = (
     draft: LocalPaletteDraft,
-    event: React.MouseEvent,
+    event: React.MouseEvent
   ) => {
     event.stopPropagation();
     setRenameDraftId(draft.id);
@@ -637,12 +637,14 @@ export default function PaletteSidebar({
               fullWidth
               size="small"
               sx={{ mb: 2 }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon fontSize="small" />
-                  </InputAdornment>
-                ),
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon fontSize="small" />
+                    </InputAdornment>
+                  ),
+                },
               }}
             />
           )}
@@ -684,7 +686,7 @@ export default function PaletteSidebar({
                             handleLoadPalette(
                               palette.palette_data,
                               palette.id,
-                              palette.name,
+                              palette.name
                             )
                           }
                         >
@@ -694,7 +696,7 @@ export default function PaletteSidebar({
                               <Stack
                                 direction="row"
                                 spacing={0.5}
-                                alignItems="center"
+                                sx={{ alignItems: "center" }}
                               >
                                 {palette.description && (
                                   <Typography variant="caption" sx={{ mr: 1 }}>
@@ -757,7 +759,7 @@ export default function PaletteSidebar({
                             handleLoadPalette(
                               draft.palette_data,
                               toLocalPaletteId(draft.id),
-                              draft.name,
+                              draft.name
                             )
                           }
                         >
@@ -767,7 +769,7 @@ export default function PaletteSidebar({
                               <Stack
                                 direction="row"
                                 spacing={0.5}
-                                alignItems="center"
+                                sx={{ alignItems: "center" }}
                               >
                                 {draft.description && (
                                   <Typography variant="caption" sx={{ mr: 1 }}>
@@ -823,7 +825,7 @@ export default function PaletteSidebar({
                           <Stack
                             direction="row"
                             spacing={0.5}
-                            alignItems="center"
+                            sx={{ alignItems: "center" }}
                           >
                             {preset.description && (
                               <Typography variant="caption" sx={{ mr: 1 }}>
@@ -855,7 +857,7 @@ export default function PaletteSidebar({
                         handleLoadPalette(
                           palette.palette_data,
                           palette.id,
-                          palette.name,
+                          palette.name
                         )
                       }
                     >
@@ -865,7 +867,7 @@ export default function PaletteSidebar({
                           <Stack
                             direction="row"
                             spacing={0.5}
-                            alignItems="center"
+                            sx={{ alignItems: "center" }}
                           >
                             {palette.description && (
                               <Typography variant="caption" sx={{ mr: 1 }}>

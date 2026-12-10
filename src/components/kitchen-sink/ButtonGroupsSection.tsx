@@ -57,7 +57,7 @@ export const ButtonGroupsSection = React.memo(() => {
       setSelectedIndex(index);
       setOpen(false);
     },
-    [],
+    []
   );
 
   const handleToggle = React.useCallback(() => {
@@ -105,7 +105,7 @@ export const ButtonGroupsSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="center">
+      <Grid container spacing={3} sx={{ alignItems: "center" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -198,7 +198,11 @@ export const ButtonGroupsSection = React.memo(() => {
                 toolbars.
               </Typography>
 
-              <Stack direction="row" spacing={1.5} alignItems="center">
+              <Stack
+                direction="row"
+                spacing={1.5}
+                sx={{ alignItems: "center" }}
+              >
                 <ButtonGroup
                   orientation="vertical"
                   variant="outlined"

@@ -148,7 +148,7 @@ export function ReviewerSearchAndCards({
             elevation={0}
             sx={{ p: 2, mb: 3, bgcolor: "background.default" }}
           >
-            <Grid container spacing={1} alignItems="flex-end">
+            <Grid container spacing={1} sx={{ alignItems: "flex-end" }}>
               <Grid size={{ xs: 12, md: "grow" }}>
                 <TextField
                   fullWidth
@@ -485,7 +485,7 @@ export function ReviewerSearchAndCards({
                                   "number"
                                     ? Math.max(
                                         0,
-                                        tempFilters.reviewsLast12Months,
+                                        tempFilters.reviewsLast12Months
                                       )
                                     : 0
                                 }
@@ -626,7 +626,7 @@ export function ReviewerSearchAndCards({
                                     Math.max(0, tempFilters.totalReviewsMin),
                                     Math.min(
                                       1000,
-                                      Math.max(0, tempFilters.totalReviewsMax),
+                                      Math.max(0, tempFilters.totalReviewsMax)
                                     ),
                                   ]}
                                   onChange={(_, value) => {
@@ -636,11 +636,11 @@ export function ReviewerSearchAndCards({
                                         ...tempFilters,
                                         totalReviewsMin: Math.max(
                                           0,
-                                          Math.min(1000, min),
+                                          Math.min(1000, min)
                                         ),
                                         totalReviewsMax: Math.max(
                                           0,
-                                          Math.min(1000, max),
+                                          Math.min(1000, max)
                                         ),
                                       });
                                     }
@@ -739,7 +739,7 @@ export function ReviewerSearchAndCards({
                                   "number"
                                     ? Math.max(
                                         0,
-                                        tempFilters.assignedManuscriptsMax,
+                                        tempFilters.assignedManuscriptsMax
                                       )
                                     : 0
                                 }
@@ -971,7 +971,7 @@ export function ReviewerSearchAndCards({
                                   "number"
                                     ? Math.max(
                                         0,
-                                        tempFilters.publishedArticlesMin,
+                                        tempFilters.publishedArticlesMin
                                       )
                                     : 0
                                 }
