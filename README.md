@@ -36,7 +36,7 @@ Full branch, remote, and hosting rules: **[Git remotes and deployment](docs/deve
 ## Features
 
 - **Material-UI v9**: Latest version with emotion styling
-- **Multiple Themes**: 6 custom themes (Default, Sage, Research Exchange, Wiley, Wiley2025, Phenom) with dynamic switching
+- **Multiple Themes**: Seven shared themes with dynamic switching
 - **Light/Dark Mode**: Full color mode support across all themes
 - **Supabase Integration**: PostgreSQL database with authentication and RBAC (configurable)
 - **Custom Components**: Reusable UI components with theme-aware styling
@@ -72,7 +72,7 @@ src/
 ├── hooks/                 # Custom React hooks
 ├── lib/                   # Utilities (Supabase client, RBAC)
 ├── services/              # Data services
-├── themes/                # Custom MUI themes (6 themes)
+├── themes/                # Consumer theme registry and MUI type extensions
 ├── types/                 # TypeScript type definitions
 └── utils/                 # Helper utilities
 database/                  # Supabase SQL schemas and migrations
@@ -85,11 +85,20 @@ For a personalized development environment in VS Code, refer to `project.code-wo
 
 ## Getting Started
 
-1. Install dependencies:
+1. Authenticate to the internal GitHub Packages registry with a classic token
+   authorized for `read:packages` and organization SSO, then install dependencies:
 
-```bash
-npm install
+```powershell
+$env:NODE_AUTH_TOKEN = "<your authorized token>"
+npm ci
 ```
+
+Never commit the token. Vercel must provide `NODE_AUTH_TOKEN` as a secret
+environment variable at build time. The shared `@wiley/mui-themes` package
+provides the themes and fonts; the existing `wiley` and `wiley2025` theme IDs
+map to its `classic` and `modern` themes. Sage is no longer a theme.
+The server renders the default theme first; saved or URL-selected themes are
+applied after hydration to avoid mismatches.
 
 2. Run the development server:
 

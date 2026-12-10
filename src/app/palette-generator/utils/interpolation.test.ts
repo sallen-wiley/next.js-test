@@ -6,7 +6,7 @@ import { generateShadeColors } from "./shadeGeneration";
 import type { HueSet, ShadeDefinition } from "../types";
 
 /**
- * Golden ramps taken from src/themes/researchexchange/brandColors.ts. Locked shades are
+ * Golden ramps taken from the Research Exchange brand colors. Locked shades are
  * the brand-authored values verified against the wiley.com Figma variable export; the
  * expectations are the shades the generator is required to produce from them.
  */

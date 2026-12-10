@@ -4,11 +4,10 @@ import { Box, Typography, Paper, Chip } from "@mui/material";
 import { useTheme, useColorScheme } from "@mui/material/styles";
 
 // Import all theme color palettes
-import * as wileyColors from "../../themes/wiley/colors";
-import * as sageColors from "../../themes/sage/colors";
-import * as researchexchangeColors from "../../themes/researchexchange/brandColors";
-import { designTokens as phenomDesignTokens } from "../../themes/phenom/brandTokens";
-import * as wiley2025Colors from "../../themes/wiley2025/colors";
+import * as wileyColors from "@wiley/mui-themes/classic/colors";
+import * as researchexchangeColors from "@wiley/mui-themes/researchexchange/brandColors";
+import { designTokens as phenomDesignTokens } from "@wiley/mui-themes/phenom/brandTokens";
+import * as wiley2025Colors from "@wiley/mui-themes/modern/colors";
 import * as muiColors from "@mui/material/colors";
 
 // Create a wrapper component for the stories
@@ -445,21 +444,6 @@ export const WileyFullPalette: Story = {
         colors.
       </Typography>
       <FullColorPalette colors={wileyColors} title="Wiley Theme Colors" />
-    </Box>
-  ),
-};
-
-export const SageFullPalette: Story = {
-  render: () => (
-    <Box>
-      <Typography variant="h4" gutterBottom>
-        Sage Theme - Full Color Palette
-      </Typography>
-      <Typography variant="body2" sx={{ mb: 3, color: "text.secondary" }}>
-        Nature-inspired palette with green and brown color families designed for
-        organic/natural brands.
-      </Typography>
-      <FullColorPalette colors={sageColors} title="Sage Theme Colors" />
     </Box>
   ),
 };

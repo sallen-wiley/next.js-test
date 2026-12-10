@@ -34,11 +34,6 @@ const themeMetadata: Partial<Record<ThemeName, ThemeMeta>> = {
     description: "Standard Material UI baseline",
     color: "#1976D2",
   },
-  sage: {
-    label: "Sage",
-    description: "Nature-inspired with serif headings",
-    color: "#2E8B57",
-  },
   wiley: {
     label: "Wiley",
     description: "Professional academic theme",

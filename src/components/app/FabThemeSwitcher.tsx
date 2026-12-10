@@ -35,12 +35,6 @@ const themeMetadata: Record<
     color: "#1976D2",
     icon: "🎨",
   },
-  sage: {
-    label: "Sage",
-    description: "Nature-inspired with serif headings",
-    color: "#2E8B57",
-    icon: "🌿",
-  },
   wiley: {
     label: "Wiley",
     description: "Professional academic theme",

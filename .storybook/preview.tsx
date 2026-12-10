@@ -4,14 +4,8 @@ import { ThemeProvider } from "@mui/material/styles";
 import { useColorScheme } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import Box from "@mui/material/Box";
-import {
-  defaultTheme,
-  sageTheme,
-  wileyTheme,
-  wiley2025Theme,
-  phenomTheme,
-  researchexchangeTheme,
-} from "../src/themes";
+import "@wiley/mui-themes/fonts.css";
+import { themes, wileyTheme } from "../src/themes";
 
 // Component that handles color scheme switching using MUI's useColorScheme hook
 const ColorSchemeHandler: React.FC<{
@@ -65,11 +59,12 @@ const preview: Preview = {
         icon: "paintbrush",
         items: [
           { value: "default", title: "Default Theme" },
-          { value: "sage", title: "Sage Theme" },
           { value: "wiley", title: "Wiley Theme" },
           { value: "wiley2025", title: "Wiley 2025 Theme" },
           { value: "phenom", title: "Phenom Theme" },
+          { value: "phenomXResearchExchange", title: "Phenom X Research Exchange Theme" },
           { value: "researchexchange", title: "Research Exchange Theme" },
+          { value: "rpm", title: "RPM Theme" },
         ],
         dynamicTitle: true,
       },
@@ -93,16 +88,6 @@ const preview: Preview = {
     (Story, context) => {
       const themeName = context.globals.theme || "wiley";
       const colorMode = context.globals.colorMode || "light";
-
-      // Select the theme based on the global
-      const themes = {
-        default: defaultTheme,
-        sage: sageTheme,
-        wiley: wileyTheme,
-        wiley2025: wiley2025Theme,
-        phenom: phenomTheme,
-        researchexchange: researchexchangeTheme,
-      };
 
       const selectedTheme =
         themes[themeName as keyof typeof themes] || wileyTheme;
