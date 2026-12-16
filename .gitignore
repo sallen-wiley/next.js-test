@@ -45,8 +45,6 @@ next-env.d.ts
 
 # Piny
 /public/_piny
-*storybook.log
-storybook-static
 
 # generated image derivatives (built from assets/images/source)
 /public/images/generated/*
