@@ -140,7 +140,7 @@ export function InvitedReviewerCard({
           <MoreHorizIcon fontSize="small" />
         </IconButton>
 
-        <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
+        <Grid container spacing={2}>
           {/* Left column - grows to fill available space */}
           <Grid size={{ xs: 12, lg: "grow" }}>
             <Stack spacing={1}>

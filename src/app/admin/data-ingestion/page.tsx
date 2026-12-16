@@ -214,7 +214,7 @@ export default function DataIngestionPage() {
       <Typography variant="h3" gutterBottom>
         Reviewer Data Ingestion
       </Typography>
-      <Typography variant="body1" color="text.secondary">
+      <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
         Upload a JSON file containing manuscript and reviewer suggestions data.
         The system will automatically process and import the data into the
         database.

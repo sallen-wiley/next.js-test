@@ -176,7 +176,14 @@ export default function ArticleListingPage() {
   if (loading) {
     return (
       <Container maxWidth="lg" sx={{ py: 8 }}>
-        <Box sx={{ minHeight: "50vh", display: "flex" }}>
+        <Box
+          sx={{
+            minHeight: "50vh",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
           <CircularProgress />
         </Box>
       </Container>

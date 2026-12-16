@@ -180,22 +180,22 @@ export function InvitationEmailModal({
               <Divider sx={{ my: 1 }} />
 
               <Box sx={{ whiteSpace: "pre-wrap", lineHeight: 1.6 }}>
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ mb: 2 }}>
                   <strong>Subject:</strong> Invitation to Review:{" "}
                   {manuscript.title}
                 </Typography>
 
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ mb: 2 }}>
                   Dear Dr. {reviewer.name.split(" ").pop()},
                 </Typography>
 
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ mb: 2 }}>
                   We are writing to invite you to review the following
                   manuscript submitted to{" "}
                   <strong>{manuscript.journal || "our journal"}</strong>:
                 </Typography>
 
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ mb: 2 }}>
                   <strong>Title:</strong> {manuscript.title}
                   <br />
                   <strong>Authors:</strong>{" "}
@@ -213,7 +213,7 @@ export function InvitationEmailModal({
                 </Typography>
 
                 {manuscript.abstract && (
-                  <Typography variant="body2">
+                  <Typography variant="body2" sx={{ mb: 2 }}>
                     <strong>Abstract:</strong>
                     <br />
                     {manuscript.abstract}
@@ -221,25 +221,25 @@ export function InvitationEmailModal({
                 )}
 
                 {editorComment && (
-                  <Typography variant="body2">
+                  <Typography variant="body2" sx={{ mb: 2 }}>
                     <strong>Editor&apos;s Note:</strong>
                     <br />
                     {editorComment}
                   </Typography>
                 )}
 
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ mb: 2 }}>
                   We would greatly appreciate your expertise in evaluating this
                   manuscript. The review is expected to be completed within 21
                   days.
                 </Typography>
 
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ mb: 2 }}>
                   Please respond to this invitation at your earliest
                   convenience.
                 </Typography>
 
-                <Typography variant="body2">
+                <Typography variant="body2" sx={{ mb: 2 }}>
                   {signature.split("\n").map((line, idx) => (
                     <React.Fragment key={idx}>
                       {line}
