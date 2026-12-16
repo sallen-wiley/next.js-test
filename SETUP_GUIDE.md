@@ -47,15 +47,6 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-## 4. Run Storybook (Optional)
-
-```bash
-# Start Storybook for component development
-npm run storybook
-```
-
-Open [http://localhost:6006](http://localhost:6006) to view the component library.
-
 ## Configuration Options
 
 ### Authentication Modes
@@ -111,7 +102,6 @@ For user setup details, see [Documentation Hub](docs/README.md) and Supabase Aut
 2. **Color Modes**: Toggle light/dark mode for each theme
 3. **Component Library**: Explore all MUI components in Kitchen Sink
 4. **Responsive Design**: Test on different screen sizes
-5. **Storybook**: Interactive component documentation
 
 ## Troubleshooting
 
@@ -164,7 +154,6 @@ npm install
 ```bash
 npm run dev              # Start development server
 npm run build            # Build for production
-npm run storybook        # Start component development
 npm run lint             # Check code quality
 npm run images:build     # Build optimized images from source assets
 npm run images:clean     # Remove generated image derivatives
@@ -199,13 +188,12 @@ If you run into issues:
 
 1. Use the theme switcher FAB (bottom-right corner)
 2. Test all themes in both light and dark modes
-3. Follow the `docs/development/theme-guide.md` guide for creating new themes
+3. Follow the [theme guide](https://github.com/wiley/ppux-design-tools/blob/main/docs/development/theme-guide.md) in `wiley/ppux-design-tools` for creating new themes
 
 ### Component Development
 
-1. **Use Storybook** for isolated component development
-2. **Test responsive design** across breakpoints
-3. **Verify accessibility** with built-in a11y addon
+1. **Test responsive design** across breakpoints
+2. **Design-system docs** (Storybook, Code Connect, Figma) live in [wiley/ppux-design-tools](https://github.com/wiley/ppux-design-tools)
 
 ### Database Development
 
@@ -267,20 +255,12 @@ NEXT_PUBLIC_ENABLE_AUTH=false    # No login required
 3. **Add credentials**: Update `.env.local` with your Supabase URL and key
 4. **Verify setup**: Check Supabase dashboard to confirm tables exist
 
-### Advanced Scripts
-
-```bash
-npm run build-storybook  # Build Storybook static
-npm run chromatic        # Visual testing deployment
-```
-
 ## What's Next?
 
 After getting it running:
 
 - Explore the different themes and components
 - Try the palette generator tool
-- Check out the Storybook documentation
 - Test the authentication features (when enabled)
 - Experiment with role-based access control
 - Try creating new themes using the copy/paste guide
