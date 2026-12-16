@@ -154,7 +154,7 @@ export function InvitedReviewerCard({
               </Box>
 
               {/* Reviewer name */}
-              <Typography variant="h6" component="h3" fontWeight={600}>
+              <Typography variant="h6" component="h3" sx={{ fontWeight: 600 }}>
                 {reviewerName}
               </Typography>
 

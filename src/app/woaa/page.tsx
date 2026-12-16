@@ -131,7 +131,7 @@ export default function Home() {
           <Typography
             variant="h2"
             color={(theme.vars || theme).palette.text.primary}
-            fontWeight={700}
+            sx={{ fontWeight: 700 }}
             gutterBottom
           >
             Wiley Open Access Account Admin
@@ -148,10 +148,10 @@ export default function Home() {
       </Box>
       {/* Resource Cards Grid */}
       <Container maxWidth="xl" sx={{ mb: 8 }}>
-        <Typography variant="h4" fontWeight={600} gutterBottom>
+        <Typography variant="h4" sx={{ fontWeight: 600 }} gutterBottom>
           Quick Links
         </Typography>
-        <Grid container spacing={4}>
+        <Grid container spacing={4} sx={{ alignItems: "flex-start" }}>
           {resources.map((resource) => (
             <Grid
               size={{ xs: 12, sm: 12, md: 6, lg: 3, xl: 3 }}
@@ -191,7 +191,7 @@ export default function Home() {
                   <CardContent sx={{ textAlign: "center" }}>
                     <Typography
                       variant="h6"
-                      fontWeight={600}
+                      sx={{ fontWeight: 600 }}
                       gutterBottom
                       color={(theme.vars || theme).palette.text.primary}
                     >
@@ -223,9 +223,8 @@ export default function Home() {
         <Container maxWidth="xl">
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            justifyContent="space-between"
-            alignItems="center"
             spacing={2}
+            sx={{ justifyContent: "space-between", alignItems: "center" }}
           >
             <Typography variant="body2">
               © {new Date().getFullYear()} Wiley. All rights reserved.

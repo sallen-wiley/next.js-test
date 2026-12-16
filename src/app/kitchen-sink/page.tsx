@@ -12,6 +12,7 @@ import {
 import { useHeaderConfig } from "@/contexts/HeaderContext";
 import {
   AccordionSection,
+  AppBarSection,
   ArticleSummarySection,
   ThemeColorsSection,
   SpacingSection,
@@ -95,8 +96,7 @@ export default function KitchenSink() {
               direction="row"
               spacing={1}
               useFlexGap
-              flexWrap="wrap"
-              sx={{ mt: 2 }}
+              sx={{ mt: 2, flexWrap: "wrap" }}
             >
               <Button
                 href="/kitchen-sink/container"
@@ -160,6 +160,7 @@ export default function KitchenSink() {
             <Divider sx={{ mt: 2 }} />
           </Grid>
           <AccordionSection />
+          <AppBarSection />
           <CardsSection />
           <PaperSection />
           <ArticleSummarySection />

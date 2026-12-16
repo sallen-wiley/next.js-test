@@ -212,7 +212,7 @@ export default function EditReviewerDialog({
             {/* Basic Information */}
             <Card variant="outlined">
               <CardContent>
-                <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2 }}>
                   Basic Information
                 </Typography>
                 <Stack spacing={2}>
@@ -251,7 +251,7 @@ export default function EditReviewerDialog({
             {/* Expertise */}
             <Card variant="outlined">
               <CardContent>
-                <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2 }}>
                   Expertise Areas
                 </Typography>
                 <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
@@ -269,7 +269,7 @@ export default function EditReviewerDialog({
                     Add
                   </Button>
                 </Stack>
-                <Stack direction="row" spacing={0.5} flexWrap="wrap">
+                <Stack direction="row" spacing={0.5} sx={{ flexWrap: "wrap" }}>
                   {formData.expertise_areas?.map((area, idx) => (
                     <Chip
                       key={idx}
@@ -290,7 +290,7 @@ export default function EditReviewerDialog({
             {/* Availability & Capacity */}
             <Card variant="outlined">
               <CardContent>
-                <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2 }}>
                   Availability & Capacity
                 </Typography>
                 <Stack spacing={2}>
@@ -381,7 +381,7 @@ export default function EditReviewerDialog({
             {/* Academic Profile */}
             <Card variant="outlined">
               <CardContent>
-                <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2 }}>
                   Academic Profile
                 </Typography>
                 <Stack spacing={2}>
@@ -453,7 +453,7 @@ export default function EditReviewerDialog({
             {/* Publications */}
             <Card variant="outlined">
               <CardContent>
-                <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2 }}>
                   Publication Metrics
                 </Typography>
                 <Stack spacing={2}>
@@ -527,7 +527,7 @@ export default function EditReviewerDialog({
                         last_publication_date: e.target.value || undefined,
                       })
                     }
-                    InputLabelProps={{ shrink: true }}
+                    slotProps={{ inputLabel: { shrink: true } }}
                     fullWidth
                   />
                 </Stack>
@@ -542,7 +542,7 @@ export default function EditReviewerDialog({
             {/* Review History */}
             <Card variant="outlined">
               <CardContent>
-                <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2 }}>
                   Review History
                 </Typography>
                 <Stack spacing={2}>
@@ -608,7 +608,7 @@ export default function EditReviewerDialog({
                         last_review_completed: e.target.value || undefined,
                       })
                     }
-                    InputLabelProps={{ shrink: true }}
+                    slotProps={{ inputLabel: { shrink: true } }}
                     fullWidth
                   />
                 </Stack>
@@ -623,7 +623,7 @@ export default function EditReviewerDialog({
             {/* Additional Information */}
             <Card variant="outlined">
               <CardContent>
-                <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 2 }}>
                   Additional Information
                 </Typography>
                 <Stack spacing={2}>
@@ -704,8 +704,7 @@ export default function EditReviewerDialog({
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Manuscript Match Data
                   </Typography>
@@ -723,7 +722,7 @@ export default function EditReviewerDialog({
                           match_score: score,
                         });
                       }}
-                      inputProps={{ min: 0, max: 100, step: 1 }}
+                      slotProps={{ htmlInput: { min: 0, max: 100, step: 1 } }}
                       helperText="Match quality score (0-100%)"
                       fullWidth
                     />
@@ -759,7 +758,7 @@ export default function EditReviewerDialog({
                             : new Date().toISOString(),
                         })
                       }
-                      InputLabelProps={{ shrink: true }}
+                      slotProps={{ inputLabel: { shrink: true } }}
                       helperText="When this match score was calculated"
                       fullWidth
                     />

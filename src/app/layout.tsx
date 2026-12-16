@@ -1,4 +1,5 @@
 import "@/themes/types";
+import "@wiley/mui-themes/fonts.css";
 
 import { Suspense } from "react";
 // import Script from "next/script";

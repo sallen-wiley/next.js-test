@@ -87,7 +87,7 @@ export const ButtonsSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={12}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -103,9 +103,7 @@ export const ButtonsSection = React.memo(() => {
                   key={label}
                   direction="row"
                   spacing={2}
-                  alignItems="center"
-                  flexWrap="wrap"
-                  sx={{ gap: 1 }}
+                  sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}
                 >
                   <Typography variant="body2" sx={{ minWidth: 180 }}>
                     {label}
@@ -136,9 +134,7 @@ export const ButtonsSection = React.memo(() => {
               <Stack
                 direction="row"
                 spacing={2}
-                alignItems="center"
-                flexWrap="wrap"
-                sx={{ gap: 1 }}
+                sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}
               >
                 <Typography variant="body2" sx={{ minWidth: 180 }}>
                   Primary IconButton
@@ -157,9 +153,7 @@ export const ButtonsSection = React.memo(() => {
               <Stack
                 direction="row"
                 spacing={2}
-                alignItems="center"
-                flexWrap="wrap"
-                sx={{ gap: 1 }}
+                sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}
               >
                 <Typography variant="body2" sx={{ minWidth: 180 }}>
                   Secondary IconButton
@@ -178,9 +172,7 @@ export const ButtonsSection = React.memo(() => {
               <Stack
                 direction="row"
                 spacing={2}
-                alignItems="center"
-                flexWrap="wrap"
-                sx={{ gap: 1 }}
+                sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}
               >
                 <Typography variant="body2" sx={{ minWidth: 180 }}>
                   Disabled IconButton

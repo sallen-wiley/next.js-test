@@ -48,22 +48,19 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   children,
   defaultTheme = "wiley",
 }) => {
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>(() => {
-    if (typeof window !== "undefined") {
-      const urlTheme = parseAppearanceUrlParams(
-        new URLSearchParams(window.location.search),
-      ).theme;
-      if (urlTheme) {
-        return urlTheme;
-      }
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>(defaultTheme);
 
-      const savedTheme = localStorage.getItem("app-theme") as ThemeName;
-      if (savedTheme && themes[savedTheme]) {
-        return savedTheme;
-      }
+  useEffect(() => {
+    const urlTheme = parseAppearanceUrlParams(
+      new URLSearchParams(window.location.search),
+    ).theme;
+    const savedTheme = localStorage.getItem("app-theme") as ThemeName | null;
+    if (urlTheme) {
+      setCurrentTheme(urlTheme);
+    } else if (savedTheme && themes[savedTheme]) {
+      setCurrentTheme(savedTheme);
     }
-    return defaultTheme;
-  });
+  }, []);
 
   useEffect(() => {
     const urlTheme = parseAppearanceUrlParams(

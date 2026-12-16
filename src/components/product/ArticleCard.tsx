@@ -14,7 +14,7 @@ export default function ArticleCard() {
     <Card>
       <CardContent>
         {/* Title */}
-        <Typography variant="h5" fontWeight={700} gutterBottom>
+        <Typography variant="h5" sx={{ fontWeight: 700 }} gutterBottom>
           Article Title
         </Typography>
         {/* Metadata row */}
@@ -32,19 +32,29 @@ export default function ArticleCard() {
         <Divider sx={{ my: 2 }} />
         {/* Description */}
         <Typography variant="body2" color="text.primary">
-          This is a short summary or description of the article. It provides a brief overview of the content.
+          This is a short summary or description of the article. It provides a
+          brief overview of the content.
         </Typography>
         {/* Metadata key-value row */}
-        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginTop: 16 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            gap: 16,
+            marginTop: 16,
+          }}
+        >
           <Typography variant="body2">Author:</Typography>
-          <Typography variant="body2" fontWeight={700}>Jane Doe</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+            Jane Doe
+          </Typography>
           <Typography variant="body2">Date:</Typography>
-          <Typography variant="body2" fontWeight={700}>05 June 2025</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+            05 June 2025
+          </Typography>
         </div>
       </CardContent>
-      <CardActions>
-        {/* Example action button */}
-      </CardActions>
+      <CardActions>{/* Example action button */}</CardActions>
     </Card>
   );
 }

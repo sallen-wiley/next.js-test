@@ -28,7 +28,7 @@ export function ArticleSummaryCard({
   return (
     <Paper>
       <Stack spacing={2} sx={{ px: 4, py: 2 }}>
-        <Stack direction="row" spacing={4} alignItems="flex-start">
+        <Stack direction="row" spacing={4} sx={{ alignItems: "flex-start" }}>
           <Typography variant="h6" component="h3" sx={{ flexGrow: 1 }}>
             {title}
           </Typography>

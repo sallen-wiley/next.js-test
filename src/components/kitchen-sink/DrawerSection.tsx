@@ -107,7 +107,7 @@ export const DrawerSection = React.memo(() => {
           Temporary Drawer
         </Typography>
 
-        <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
           {(["left", "right", "top", "bottom"] as const).map((nextAnchor) => (
             <Button
               key={nextAnchor}

@@ -30,7 +30,7 @@ const DialogTransition = React.forwardRef(function DialogTransition(
   props: TransitionProps & {
     children: React.ReactElement<unknown>;
   },
-  ref: React.Ref<unknown>,
+  ref: React.Ref<unknown>
 ) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
@@ -54,7 +54,7 @@ export const DialogSection = React.memo(() => {
       setMaxWidth(width);
       setOpenSizeDialog(true);
     },
-    [],
+    []
   );
 
   const handleSubmitForm = React.useCallback(
@@ -62,7 +62,7 @@ export const DialogSection = React.memo(() => {
       event.preventDefault();
       setOpenForm(false);
     },
-    [],
+    []
   );
 
   React.useEffect(() => {
@@ -101,7 +101,7 @@ export const DialogSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -113,7 +113,12 @@ export const DialogSection = React.memo(() => {
             </Typography>
 
             <Stack spacing={3}>
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                sx={{ flexWrap: "wrap" }}
+              >
                 <Button variant="outlined" onClick={() => setOpenBasic(true)}>
                   Open basic dialog
                 </Button>
@@ -164,7 +169,12 @@ export const DialogSection = React.memo(() => {
               >
                 Optional Sizes
               </Typography>
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                sx={{ flexWrap: "wrap" }}
+              >
                 <Button
                   variant="outlined"
                   onClick={() => openSizedDialog("xs")}
@@ -201,7 +211,12 @@ export const DialogSection = React.memo(() => {
                 Scrolling Long Content
               </Typography>
 
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                sx={{ flexWrap: "wrap" }}
+              >
                 <Button
                   variant="outlined"
                   onClick={() => {
@@ -381,7 +396,7 @@ export const DialogSection = React.memo(() => {
             {Array.from({ length: 40 })
               .map(
                 () =>
-                  "Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.",
+                  "Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Morbi leo risus, porta ac consectetur ac, vestibulum at eros."
               )
               .join("\n")}
           </DialogContentText>

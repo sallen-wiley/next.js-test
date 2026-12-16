@@ -70,7 +70,7 @@ export const AutocompleteSection = React.memo(() => {
   const [open, setOpen] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [asyncOptions, setAsyncOptions] = React.useState<readonly FilmOption[]>(
-    [],
+    []
   );
 
   React.useEffect(() => {
@@ -127,7 +127,7 @@ export const AutocompleteSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -269,16 +269,14 @@ export const AutocompleteSection = React.memo(() => {
                         const { key, ...itemProps } = getItemProps({ index });
 
                         return (
-                          <Chip
-                            key={key}
-                            label={option.label}
-                            {...itemProps}
-                          />
+                          <Chip key={key} label={option.label} {...itemProps} />
                         );
                       })}
                     {selected.length > visibleChipLimit && (
                       <span
-                        aria-label={`${selected.length - visibleChipLimit} more selected movies`}
+                        aria-label={`${
+                          selected.length - visibleChipLimit
+                        } more selected movies`}
                       >
                         +{selected.length - visibleChipLimit}
                       </span>
@@ -327,14 +325,15 @@ export const AutocompleteSection = React.memo(() => {
                     {...params}
                     label="Asynchronous"
                     slotProps={{
+                      ...params.slotProps,
                       input: {
-                        ...params.InputProps,
+                        ...params.slotProps?.input,
                         endAdornment: (
                           <React.Fragment>
                             {loading ? (
                               <CircularProgress color="inherit" size={20} />
                             ) : null}
-                            {params.InputProps.endAdornment}
+                            {params.slotProps?.input?.endAdornment}
                           </React.Fragment>
                         ),
                       },

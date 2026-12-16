@@ -1,5 +1,6 @@
 export { ButtonsSection } from "./ButtonsSection";
 export { AccordionSection } from "./AccordionSection";
+export { AppBarSection } from "./AppBarSection";
 export { CheckboxesSection } from "./CheckboxesSection";
 export { ButtonGroupsSection } from "./ButtonGroupsSection";
 export { AutocompleteSection } from "./AutocompleteSection";

@@ -29,14 +29,14 @@ export const SlidersSection = React.memo(() => {
     (_event: Event, newValue: number | number[]) => {
       setContinuousValue(newValue as number);
     },
-    [],
+    []
   );
 
   const handleRangeChange = React.useCallback(
     (_event: Event, newValue: number | number[]) => {
       setRangeValue(newValue as number[]);
     },
-    [],
+    []
   );
 
   return (
@@ -69,7 +69,7 @@ export const SlidersSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -90,7 +90,11 @@ export const SlidersSection = React.memo(() => {
                   Continuous Slider
                 </Typography>
                 <Stack spacing={1.25}>
-                  <Stack direction="row" spacing={1} alignItems="center">
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ alignItems: "center" }}
+                  >
                     <VolumeDownIcon fontSize="small" />
                     <Slider
                       aria-label="Volume"

@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 
 function CircularProgressWithLabel(
-  props: CircularProgressProps & { value: number },
+  props: CircularProgressProps & { value: number }
 ) {
   return (
     <Box sx={{ position: "relative", display: "inline-flex" }}>
@@ -37,7 +37,7 @@ function CircularProgressWithLabel(
 }
 
 function LinearProgressWithLabel(
-  props: LinearProgressProps & { value: number },
+  props: LinearProgressProps & { value: number }
 ) {
   return (
     <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -97,7 +97,7 @@ export const ProgressSection = React.memo(() => {
 
         if (nextProgress % 5 === 0) {
           setBufferValue((prevBuffer) =>
-            Math.min(100, prevBuffer + 1 + Math.random() * 10),
+            Math.min(100, prevBuffer + 1 + Math.random() * 10)
           );
         }
 
@@ -140,7 +140,7 @@ export const ProgressSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -164,8 +164,7 @@ export const ProgressSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={2}
-                  alignItems="center"
-                  sx={{ color: "grey.500" }}
+                  sx={{ alignItems: "center", color: "grey.500" }}
                 >
                   <CircularProgress />
                   <CircularProgress color="secondary" />
@@ -186,8 +185,7 @@ export const ProgressSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={2}
-                  alignItems="center"
-                  sx={{ mb: 1.5 }}
+                  sx={{ alignItems: "center", mb: 1.5 }}
                 >
                   <CircularProgress size="30px" />
                   <CircularProgress size={40} />
@@ -197,9 +195,8 @@ export const ProgressSection = React.memo(() => {
                 <Stack
                   direction="row"
                   spacing={2}
-                  alignItems="center"
                   useFlexGap
-                  flexWrap="wrap"
+                  sx={{ alignItems: "center", flexWrap: "wrap" }}
                 >
                   <CircularProgress variant="determinate" value={25} />
                   <CircularProgress variant="determinate" value={50} />

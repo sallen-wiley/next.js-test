@@ -72,7 +72,7 @@ function isPlainObject(value: unknown): value is PaletteRecord {
 
 function mergePalettes(
   basePalette: PaletteRecord,
-  modePalette?: PaletteRecord,
+  modePalette?: PaletteRecord
 ): PaletteRecord {
   if (!modePalette) {
     return basePalette;
@@ -107,7 +107,7 @@ export const ThemeColorsSection = React.memo(() => {
 
   const palette = React.useMemo(
     () => mergePalettes(basePalette, modePalette),
-    [basePalette, modePalette],
+    [basePalette, modePalette]
   );
 
   return (
@@ -184,7 +184,7 @@ export const ThemeColorsSection = React.memo(() => {
                       key={`${key}-${variant}`}
                       direction="row"
                       spacing={1}
-                      alignItems="center"
+                      sx={{ alignItems: "center" }}
                     >
                       <Box
                         sx={{

@@ -79,25 +79,27 @@ export default function ContrastColorPicker({
         size="small"
         fullWidth
         placeholder="#000000"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <IconButton size="small" onClick={handleOpenPopover}>
-                <ColorLensIcon fontSize="small" />
-              </IconButton>
-            </InputAdornment>
-          ),
-          endAdornment: value ? (
-            <InputAdornment position="end">
-              <IconButton
-                size="small"
-                onClick={handleClear}
-                title="Clear color"
-              >
-                <ClearIcon fontSize="small" />
-              </IconButton>
-            </InputAdornment>
-          ) : null,
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <IconButton size="small" onClick={handleOpenPopover}>
+                  <ColorLensIcon fontSize="small" />
+                </IconButton>
+              </InputAdornment>
+            ),
+            endAdornment: value ? (
+              <InputAdornment position="end">
+                <IconButton
+                  size="small"
+                  onClick={handleClear}
+                  title="Clear color"
+                >
+                  <ClearIcon fontSize="small" />
+                </IconButton>
+              </InputAdornment>
+            ) : null,
+          },
         }}
       />
 
@@ -175,10 +177,16 @@ export default function ContrastColorPicker({
                           p: 0.5,
                         }}
                       >
-                        <Typography variant="caption" fontWeight="bold">
+                        <Typography
+                          variant="caption"
+                          sx={{ fontWeight: "bold" }}
+                        >
                           {shade.label}
                         </Typography>
-                        <Typography variant="caption" fontSize="0.6rem">
+                        <Typography
+                          variant="caption"
+                          sx={{ fontSize: "0.6rem" }}
+                        >
                           {shade.color}
                         </Typography>
                       </Button>

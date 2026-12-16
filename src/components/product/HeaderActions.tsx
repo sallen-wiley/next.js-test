@@ -12,7 +12,7 @@ const HeaderActions: React.FC<HeaderActionsProps> = ({
   onNotificationClick,
   unreadCount = 0,
 }) => (
-  <Box display="flex" alignItems="center" gap={2}>
+  <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
     {/* Show full buttons with icons on lg and xl, icon button on md and below */}
     <Box
       sx={{

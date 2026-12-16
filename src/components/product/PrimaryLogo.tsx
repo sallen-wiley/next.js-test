@@ -108,13 +108,22 @@ export default function PrimaryLogo({
 
   if (isLoading) {
     return (
-      <Box display="flex" flexDirection="row" alignItems="center" gap={2}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 2,
+        }}
+      >
         <Box
-          maxHeight={40}
-          maxWidth={200}
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
+          sx={{
+            maxHeight: 40,
+            maxWidth: 200,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
           <Skeleton
             variant="rectangular"
@@ -124,7 +133,14 @@ export default function PrimaryLogo({
           />
         </Box>
         {showAffix && (
-          <Box display="flex" flexDirection="row" alignItems="center" gap={2}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
             <Skeleton
               variant="rectangular"
               width={2}
@@ -139,13 +155,22 @@ export default function PrimaryLogo({
   }
 
   return (
-    <Box display="flex" flexDirection="row" alignItems="center" gap={2}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 2,
+      }}
+    >
       <Box
-        maxHeight={40}
-        maxWidth={229}
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
+        sx={{
+          maxHeight: 40,
+          maxWidth: 229,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
       >
         <Link
           href="/"
@@ -170,7 +195,14 @@ export default function PrimaryLogo({
         </Link>
       </Box>
       {showAffix && (
-        <Box display="flex" flexDirection="row" alignItems="center" gap={2}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 2,
+          }}
+        >
           <Box
             sx={{
               width: "2px",

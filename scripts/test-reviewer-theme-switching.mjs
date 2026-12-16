@@ -104,7 +104,6 @@ try {
       "Phenom X Research Exchange",
       "Combined Phenom and Research Exchange theme",
     ],
-    ["sage", "Sage", "Nature-inspired with serif headings"],
     ["researchexchange", "Research Exchange", "Clean, modern research platform"],
     ["phenom", "Phenom", "Modern, vibrant theme"],
     ["wiley2025", "Wiley 2025", "2025 brand refresh"],

@@ -19,8 +19,8 @@ export const SnackbarSection = React.memo(() => {
   const [openError, setOpenError] = React.useState(false);
 
   const handleCloseSuccess = (
-    _event?: React.SyntheticEvent | Event,
-    reason?: string,
+    _event?: React.SyntheticEvent | Event | null,
+    reason?: string
   ) => {
     if (reason === "clickaway") {
       return;
@@ -29,8 +29,8 @@ export const SnackbarSection = React.memo(() => {
   };
 
   const handleCloseError = (
-    _event?: React.SyntheticEvent | Event,
-    reason?: string,
+    _event?: React.SyntheticEvent | Event | null,
+    reason?: string
   ) => {
     if (reason === "clickaway") {
       return;
@@ -86,12 +86,9 @@ export const SnackbarSection = React.memo(() => {
             >
               Default SnackbarContent
             </Typography>
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{ mb: 1.5 }}
-            >
-              Static content for theme token / computed-CSS checks (not portaled).
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+              Static content for theme token / computed-CSS checks (not
+              portaled).
             </Typography>
             <Stack spacing={1.5} sx={{ maxWidth: 480 }}>
               <SnackbarContent message="Default snackbar message." />
@@ -114,7 +111,12 @@ export const SnackbarSection = React.memo(() => {
             >
               Alert inside Snackbar
             </Typography>
-            <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+            <Stack
+              direction="row"
+              spacing={1}
+              useFlexGap
+              sx={{ flexWrap: "wrap" }}
+            >
               <Button
                 variant="contained"
                 color="success"
@@ -129,10 +131,7 @@ export const SnackbarSection = React.memo(() => {
               >
                 Open Error Alert Snackbar
               </Button>
-              <Button
-                variant="outlined"
-                onClick={() => setOpenDefault(true)}
-              >
+              <Button variant="outlined" onClick={() => setOpenDefault(true)}>
                 Open Default Message Snackbar
               </Button>
             </Stack>

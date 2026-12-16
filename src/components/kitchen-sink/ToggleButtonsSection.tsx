@@ -65,14 +65,14 @@ export const ToggleButtonsSection = React.memo(() => {
     (_event: React.MouseEvent<HTMLElement>, newAlignment: Alignment | null) => {
       setAlignment(newAlignment);
     },
-    [],
+    []
   );
 
   const handleFormats = React.useCallback(
     (_event: React.MouseEvent<HTMLElement>, newFormats: string[]) => {
       setFormats(newFormats);
     },
-    [],
+    []
   );
 
   const handleEnforcedAlignment = React.useCallback(
@@ -81,7 +81,7 @@ export const ToggleButtonsSection = React.memo(() => {
         setEnforcedAlignment(newAlignment);
       }
     },
-    [],
+    []
   );
 
   const handleSizeAlignment = React.useCallback(
@@ -90,7 +90,7 @@ export const ToggleButtonsSection = React.memo(() => {
         setSizeAlignment(newAlignment);
       }
     },
-    [],
+    []
   );
 
   const handlePrimaryColorAlignment = React.useCallback(
@@ -99,7 +99,7 @@ export const ToggleButtonsSection = React.memo(() => {
         setPrimaryColorAlignment(newAlignment);
       }
     },
-    [],
+    []
   );
 
   const handleSecondaryColorAlignment = React.useCallback(
@@ -108,7 +108,7 @@ export const ToggleButtonsSection = React.memo(() => {
         setSecondaryColorAlignment(newAlignment);
       }
     },
-    [],
+    []
   );
 
   const handleTextPlatform = React.useCallback(
@@ -117,7 +117,7 @@ export const ToggleButtonsSection = React.memo(() => {
         setTextPlatform(newPlatform);
       }
     },
-    [],
+    []
   );
 
   const handleStandaloneToggle = React.useCallback(() => {
@@ -130,7 +130,7 @@ export const ToggleButtonsSection = React.memo(() => {
         setView(nextView);
       }
     },
-    [],
+    []
   );
 
   return (
@@ -163,7 +163,7 @@ export const ToggleButtonsSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -463,7 +463,11 @@ export const ToggleButtonsSection = React.memo(() => {
                 Single toggle button state managed via the selected prop.
               </Typography>
 
-              <Stack direction="row" spacing={1.5} alignItems="center">
+              <Stack
+                direction="row"
+                spacing={1.5}
+                sx={{ alignItems: "center" }}
+              >
                 <ToggleButton
                   value="notifications"
                   selected={standaloneSelected}

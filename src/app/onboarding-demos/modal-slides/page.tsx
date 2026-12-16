@@ -113,11 +113,11 @@ export default function ModalSlidesDemo() {
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
       {/* Demo Page Content */}
-      <Box textAlign="center" mb={4}>
+      <Box sx={{ textAlign: "center", mb: 4 }}>
         <Typography variant="h3" component="h1" gutterBottom>
           Modal Slides Onboarding Demo
         </Typography>
-        <Typography variant="h6" color="text.secondary" mb={4}>
+        <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
           This demonstrates a modal-based onboarding workflow with multiple
           slides
         </Typography>
@@ -139,7 +139,7 @@ export default function ModalSlidesDemo() {
       </Box>
 
       {/* Sample Dashboard Content */}
-      <Grid container spacing={3}>
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 4 }}>
           <Card>
             <CardContent>
@@ -222,7 +222,7 @@ export default function ModalSlidesDemo() {
             <Typography
               variant="body2"
               color="text.secondary"
-              textAlign="center"
+              sx={{ textAlign: "center" }}
             >
               Step {activeStep + 1} of {steps.length}
             </Typography>

@@ -149,7 +149,7 @@ export default function ReviewerManager() {
 
   const showSnackbar = (
     message: string,
-    severity: "success" | "error" | "info" = "success",
+    severity: "success" | "error" | "info" = "success"
   ) => {
     setSnackbar({ open: true, message, severity });
   };
@@ -305,7 +305,7 @@ export default function ReviewerManager() {
       console.error("Error saving reviewer:", error);
       showSnackbar(
         error instanceof Error ? error.message : "Failed to save reviewer",
-        "error",
+        "error"
       );
     }
   };
@@ -327,13 +327,13 @@ export default function ReviewerManager() {
       console.error("Error deleting reviewer:", error);
       showSnackbar(
         error instanceof Error ? error.message : "Failed to delete reviewer",
-        "error",
+        "error"
       );
     }
   };
 
   const getStatusColor = (
-    status: string,
+    status: string
   ): "success" | "warning" | "error" | "default" => {
     switch (status) {
       case "available":
@@ -364,9 +364,9 @@ export default function ReviewerManager() {
       profile={profile}
     >
       <Box>
-        <Stack direction="row" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 3 }}>
           <Box>
-            <Typography variant="h5" fontWeight={600}>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               Reviewer Database
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -410,7 +410,7 @@ export default function ReviewerManager() {
                     {reviewer.department && (
                       <Typography
                         variant="caption"
-                        display="block"
+                        sx={{ display: "block" }}
                         color="text.secondary"
                       >
                         {reviewer.department}
@@ -418,7 +418,11 @@ export default function ReviewerManager() {
                     )}
                   </TableCell>
                   <TableCell>
-                    <Stack direction="row" spacing={0.5} flexWrap="wrap">
+                    <Stack
+                      direction="row"
+                      spacing={0.5}
+                      sx={{ flexWrap: "wrap" }}
+                    >
                       {reviewer.expertise_areas.slice(0, 2).map((area, idx) => (
                         <Chip
                           key={idx}
@@ -488,8 +492,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Basic Information
                   </Typography>
@@ -563,8 +566,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Identity & External IDs
                   </Typography>
@@ -639,8 +641,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Expertise Areas
                   </Typography>
@@ -659,7 +660,11 @@ export default function ReviewerManager() {
                       Add
                     </Button>
                   </Stack>
-                  <Stack direction="row" spacing={0.5} flexWrap="wrap">
+                  <Stack
+                    direction="row"
+                    spacing={0.5}
+                    sx={{ flexWrap: "wrap" }}
+                  >
                     {formData.expertise_areas.map((area, idx) => (
                       <Chip
                         key={idx}
@@ -677,8 +682,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Availability & Capacity
                   </Typography>
@@ -754,8 +758,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Status & Flags
                   </Typography>
@@ -818,8 +821,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Review Statistics
                   </Typography>
@@ -872,7 +874,7 @@ export default function ReviewerManager() {
                           last_review_completed: e.target.value || "",
                         })
                       }
-                      InputLabelProps={{ shrink: true }}
+                      slotProps={{ inputLabel: { shrink: true } }}
                       fullWidth
                     />
                   </Stack>
@@ -884,8 +886,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Publication Metrics
                   </Typography>
@@ -1003,7 +1004,7 @@ export default function ReviewerManager() {
                             last_publication_date: e.target.value || "",
                           })
                         }
-                        InputLabelProps={{ shrink: true }}
+                        slotProps={{ inputLabel: { shrink: true } }}
                         fullWidth
                       />
                     </Stack>
@@ -1016,8 +1017,7 @@ export default function ReviewerManager() {
                 <CardContent>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={600}
-                    sx={{ mb: 2 }}
+                    sx={{ fontWeight: 600, mb: 2 }}
                   >
                     Invitation Statistics
                   </Typography>
@@ -1085,7 +1085,7 @@ export default function ReviewerManager() {
                             last_activity_date: e.target.value || "",
                           })
                         }
-                        InputLabelProps={{ shrink: true }}
+                        slotProps={{ inputLabel: { shrink: true } }}
                         fullWidth
                       />
                     </Stack>

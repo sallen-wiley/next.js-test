@@ -28,7 +28,7 @@ export const RadioButtonsSection = React.memo(() => {
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setControlledValue((event.target as HTMLInputElement).value);
     },
-    [],
+    []
   );
 
   const handleQuizChange = React.useCallback(
@@ -37,7 +37,7 @@ export const RadioButtonsSection = React.memo(() => {
       setQuizError(false);
       setQuizHelperText(" ");
     },
-    [],
+    []
   );
 
   const handleQuizSubmit = React.useCallback(() => {
@@ -61,7 +61,7 @@ export const RadioButtonsSection = React.memo(() => {
     (event: React.ChangeEvent<HTMLInputElement>) => {
       setSizeColorValue((event.target as HTMLInputElement).value);
     },
-    [],
+    []
   );
 
   return (
@@ -94,7 +94,7 @@ export const RadioButtonsSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper sx={{ p: 3 }}>
             <Typography

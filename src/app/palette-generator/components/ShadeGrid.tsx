@@ -24,7 +24,7 @@ const ShadeCardWrapper = React.memo(
       (updates: Partial<ShadeDefinition>) => {
         onShadeUpdate(shade.id, updates);
       },
-      [shade.id, onShadeUpdate],
+      [shade.id, onShadeUpdate]
     );
 
     return (
@@ -41,7 +41,7 @@ const ShadeCardWrapper = React.memo(
       prevProps.shade === nextProps.shade &&
       prevProps.onShadeUpdate === nextProps.onShadeUpdate
     );
-  },
+  }
 );
 
 export default function ShadeGrid({
@@ -50,7 +50,7 @@ export default function ShadeGrid({
   contrastTargetColor,
 }: ShadeGridProps) {
   return (
-    <Grid container spacing={2}>
+    <Grid container spacing={2} sx={{ alignItems: "flex-start" }}>
       {shades.map((shade: ShadeDefinition) => (
         <Grid key={shade.id} size={{ xs: 12, sm: 6, md: 4, lg: 3, xl: 2.4 }}>
           <ShadeCardWrapper

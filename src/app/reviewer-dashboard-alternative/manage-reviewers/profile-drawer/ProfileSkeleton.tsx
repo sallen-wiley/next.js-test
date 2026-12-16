@@ -9,11 +9,11 @@ export function ProfileSkeleton() {
       {/* Profile Header Skeleton */}
       <Box>
         <Stack spacing={0.5}>
-          <Stack direction="row" spacing={0.5} alignItems="center">
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
             <Skeleton variant="text" width="60%" height={32} />
           </Stack>
           <Skeleton variant="text" width="80%" height={24} />
-          <Stack direction="row" spacing={1} alignItems="center">
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
             <Skeleton variant="circular" width={20} height={20} />
             <Skeleton variant="text" width="70%" />
             <Skeleton variant="circular" width={20} height={20} />

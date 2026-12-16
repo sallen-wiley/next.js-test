@@ -41,7 +41,7 @@ export function ActiveFilterChips({
 
   return (
     <Box sx={{ mb: 3 }}>
-      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
         {/* Hide Unavailable chip */}
         {filters.hideUnavailable && (
           <Chip

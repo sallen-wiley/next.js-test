@@ -132,10 +132,9 @@ export default function NotificationPreferences() {
             {notificationTypes.map((type) => (
               <Grid
                 container
-                alignItems="center"
                 spacing={2}
                 key={type.key}
-                sx={{ mb: 1 }}
+                sx={{ alignItems: "center", mb: 1 }}
               >
                 <Grid size={{ xs: 3 }}>
                   <FormControlLabel
@@ -199,15 +198,17 @@ export default function NotificationPreferences() {
           </FormGroup>
           <Divider />
           <Typography variant="h6">Quiet Hours</Typography>
-          <Stack direction="row" spacing={2} alignItems="center">
+          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
             <TextField
               label="Start"
               type="time"
               value={quietHours.start}
               onChange={handleQuietHours("start")}
               size="small"
-              InputLabelProps={{ shrink: true }}
-              inputProps={{ step: 300 }}
+              slotProps={{
+                inputLabel: { shrink: true },
+                htmlInput: { step: 300 },
+              }}
             />
             <TextField
               label="End"
@@ -215,8 +216,10 @@ export default function NotificationPreferences() {
               value={quietHours.end}
               onChange={handleQuietHours("end")}
               size="small"
-              InputLabelProps={{ shrink: true }}
-              inputProps={{ step: 300 }}
+              slotProps={{
+                inputLabel: { shrink: true },
+                htmlInput: { step: 300 },
+              }}
             />
           </Stack>
           <Divider />

@@ -38,7 +38,7 @@ const HeaderAuthActions: React.FC = React.memo(() => {
   const isAdmin = profile?.role === "admin";
 
   return (
-    <Box display="flex" alignItems="center" gap={2}>
+    <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
       {user ? (
         <>
           {isAdmin && (

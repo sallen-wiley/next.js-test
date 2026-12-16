@@ -46,8 +46,8 @@ import ScheduleIcon from "@mui/icons-material/ScheduleRounded";
 import BarChartIcon from "@mui/icons-material/BarChartRounded";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
 import WarningIcon from "@mui/icons-material/WarningAmberOutlined";
-import ErrorIcon from "@mui/icons-material/ErrorOutline";
-import CheckCircleIcon from "@mui/icons-material/CheckCircleOutline";
+import ErrorIcon from "@mui/icons-material/ErrorOutlineOutlined";
+import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 
 // Define the severity type once
 type NotificationSeverity = "info" | "success" | "warning" | "error";
@@ -274,7 +274,7 @@ export default function NotificationAdmin() {
             fullWidth
             placeholder="Write notification content here..."
           />
-          <Stack direction="row" spacing={2} alignItems="center">
+          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
             <Button variant="outlined" component="label">
               Add Attachment
               <input
@@ -403,7 +403,7 @@ export default function NotificationAdmin() {
               <Typography variant="subtitle2" sx={{ mt: 2 }}>
                 Attachments:
               </Typography>
-              <Stack direction="row" spacing={1} mt={1}>
+              <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
                 {notifAttachments.map((a, i) => (
                   <Chip key={i} label={a} />
                 ))}
@@ -444,11 +444,11 @@ export default function NotificationAdmin() {
               type="datetime-local"
               value={scheduleDate}
               onChange={(e) => setScheduleDate(e.target.value)}
-              InputLabelProps={{ shrink: true }}
+              slotProps={{ inputLabel: { shrink: true } }}
               fullWidth
             />
             <FormControl>
-              <Stack direction="row" alignItems="center">
+              <Stack direction="row" sx={{ alignItems: "center" }}>
                 <Checkbox
                   checked={recurring}
                   onChange={(e) => setRecurring(e.target.checked)}

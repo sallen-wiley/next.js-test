@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import type { ReviewerProfile } from "./types";
 
 interface PublicationsSectionProps {
@@ -39,11 +39,9 @@ export const PublicationsSection = React.forwardRef<
     <Box ref={ref}>
       <Stack
         direction="row"
-        justifyContent="space-between"
-        alignItems="center"
-        sx={{ mb: 1 }}
+        sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}
       >
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
           <Typography variant="subtitle1" sx={{ fontWeight: "bold" }}>
             Recent Publications
           </Typography>
@@ -89,7 +87,7 @@ export const PublicationsSection = React.forwardRef<
             sx={{ p: 2, borderRadius: 1.5 }}
           >
             <Stack spacing={0.5}>
-              <Stack direction="row" spacing={1} alignItems="center">
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                 <Typography variant="body1">{pub.title}</Typography>
                 {pub.is_related && (
                   <Chip
@@ -100,7 +98,7 @@ export const PublicationsSection = React.forwardRef<
                   />
                 )}
                 {reviewer.retractions?.retraction_reasons.some(() =>
-                  pub.title.toLowerCase().includes("retract"),
+                  pub.title.toLowerCase().includes("retract")
                 ) && (
                   <Chip
                     label="RETRACTED"
@@ -110,7 +108,11 @@ export const PublicationsSection = React.forwardRef<
                   />
                 )}
               </Stack>
-              <Stack direction="row" spacing={0.5} alignItems="center">
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ alignItems: "center" }}
+              >
                 <Typography variant="overline">{pub.journal_name}</Typography>
                 <Typography variant="body2" color="text.secondary">
                   •
@@ -142,7 +144,7 @@ export function KeywordsSection({ expertise_areas }: KeywordsSection) {
 
   return (
     <Box>
-      <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mb: 1 }}>
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", mb: 1 }}>
         <Typography variant="subtitle1">Keywords</Typography>
         <Tooltip title="Reviewer's areas of expertise">
           <HelpOutlineIcon fontSize="small" color="action" />

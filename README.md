@@ -1,6 +1,6 @@
 # Next.js + Material-UI Demo Project
 
-This is a comprehensive [Next.js](https://nextjs.org) project showcasing Material-UI (MUI) components, theming, and design system implementations. The project includes multiple demo pages, Storybook integration, and custom theme switching capabilities.
+This is a comprehensive [Next.js](https://nextjs.org) project showcasing Material-UI (MUI) components, theming, and design system implementations. The project includes multiple demo pages and custom theme switching capabilities.
 
 ## Repository Information
 
@@ -35,15 +35,13 @@ git push origin preview
 Full branch, remote, and hosting rules: **[Git remotes and deployment](docs/development/git-remotes-and-deployment.md)**.
 ## Features
 
-- **Material-UI v7**: Latest version with emotion styling
-- **Multiple Themes**: 6 custom themes (Default, Sage, Research Exchange, Wiley, Wiley2025, Phenom) with dynamic switching
+- **Material-UI v9**: Latest version with emotion styling
+- **Multiple Themes**: Seven shared themes with dynamic switching
 - **Light/Dark Mode**: Full color mode support across all themes
 - **Supabase Integration**: PostgreSQL database with authentication and RBAC (configurable)
 - **Custom Components**: Reusable UI components with theme-aware styling
-- **Storybook Integration**: Component documentation and testing
 - **Typography Demo**: Comprehensive font and typography showcase
 - **Kitchen Sink**: Complete component library examples
-- **Figma Integration**: Code Connect for design-to-code workflow
 
 ## Project Structure
 
@@ -66,13 +64,12 @@ src/
 │   ├── app/               # App-level components (headers, FAB)
 │   ├── auth/              # Authentication components
 │   ├── mui/               # MUI component wrappers
-│   ├── product/           # Product-specific components (logos)
-│   └── tokens/            # Design token stories
+│   └── product/           # Product-specific components (logos)
 ├── contexts/              # React contexts (theme, logo, header)
 ├── hooks/                 # Custom React hooks
 ├── lib/                   # Utilities (Supabase client, RBAC)
 ├── services/              # Data services
-├── themes/                # Custom MUI themes (6 themes)
+├── themes/                # Consumer theme registry and MUI type extensions
 ├── types/                 # TypeScript type definitions
 └── utils/                 # Helper utilities
 database/                  # Supabase SQL schemas and migrations
@@ -81,15 +78,24 @@ docs/                      # Comprehensive documentation
 
 ## VS Code Workspace Personalization
 
-For a personalized development environment in VS Code, refer to `project.code-workspace` in the project root. This file contains recommended tasks, settings, and extension suggestions tailored for Storybook, Material-UI, and Next.js workflows. You can further customize your workspace by editing this file to match your preferences.
+For a personalized development environment in VS Code, refer to `project.code-workspace` in the project root. This file contains recommended tasks, settings, and extension suggestions tailored for Material-UI and Next.js workflows. You can further customize your workspace by editing this file to match your preferences.
 
 ## Getting Started
 
-1. Install dependencies:
+1. Authenticate to the internal GitHub Packages registry with a classic token
+   authorized for `read:packages` and organization SSO, then install dependencies:
 
-```bash
-npm install
+```powershell
+$env:NODE_AUTH_TOKEN = "<your authorized token>"
+npm ci
 ```
+
+Never commit the token. Vercel must provide `NODE_AUTH_TOKEN` as a secret
+environment variable at build time. The shared `@wiley/mui-themes` package
+provides the themes and fonts; the existing `wiley` and `wiley2025` theme IDs
+map to its `classic` and `modern` themes. Sage is no longer a theme.
+The server renders the default theme first; saved or URL-selected themes are
+applied after hydration to avoid mismatches.
 
 2. Run the development server:
 
@@ -98,14 +104,6 @@ npm run dev
 ```
 
 3. Open [http://localhost:3000](http://localhost:3000) to see the application
-
-4. Run Storybook for component development:
-
-```bash
-npm run storybook
-```
-
-Open [http://localhost:6006](http://localhost:6006) to view the Storybook interface.
 
 To check direct theme URL navigation, start the development server and run:
 
@@ -129,15 +127,32 @@ server's `NEXT_PUBLIC_SUPABASE_URL` in the environment or `.env.local`/`.env`,
 but mocks the session and all Supabase requests; no real account or data is used.
 It verifies the Phenom page default and switching all themes in light/dark mode.
 
+To check every app page for runtime exceptions and browser console errors, start
+the development server and run:
+
+```powershell
+$env:PLAYWRIGHT_BROWSER_CHANNEL = "msedge"
+npm run test:routes
+```
+
+Set `ROUTE_TEST_URL` to test a server at a different URL.
+Each route uses an isolated browser context so React's warning deduplication
+cannot hide the same invalid prop warning on another page. Dynamic route
+parameters use `sample`; this smoke check does not replace authenticated or
+populated-data interaction tests.
+
+MUI v9 styling uses `sx` rather than legacy system props. Keep existing layout
+and typography values when migrating and merge them into any existing `sx`.
+Component customizations use `slotProps`, including `input` for TextField
+adornments and `paper` for Select menu paper. Autocomplete chip customization
+uses `renderValue` with `getItemProps`.
+
 ## Available Scripts
 
 - `npm run dev` - Start the development server
 - `npm run build` - Build the application for production
 - `npm run start` - Start the production server
 - `npm run lint` - Run ESLint for code quality
-- `npm run storybook` - Start Storybook development server
-- `npm run build-storybook` - Build Storybook for production
-- `npm run chromatic` - Deploy to Chromatic for visual testing
 
 ### Image Pipeline Scripts
 
@@ -186,9 +201,6 @@ const hero = imageManifest["home/hero.jpg"];
 - **Emotion** - CSS-in-JS styling engine
 - **TypeScript** - Type-safe development with strict mode
 - **Supabase** - Authentication, RBAC, and PostgreSQL database
-- **Storybook 9** - Component development and documentation
-- **Chromatic** - Visual testing and review
-- **Figma Code Connect** - Design-to-code integration
 - **D3.js** - Data visualization for palette tools
 
 ## Theme System
@@ -201,7 +213,7 @@ The project includes a sophisticated theming system with:
 - **Custom color palettes** with extended black and white variants
 - **Custom typography scales** per theme with web font integration
 - **Logo switching** with independent runtime controls
-- **Consistent design tokens** exposed via Storybook stories
+- **Consistent design tokens** exposed as shared MUI theme values
 
 ### URL Appearance Presets
 
@@ -227,10 +239,9 @@ for unaccented chips. The custom `palette.neutral` color is not supported.
 
 ## Development Workflow
 
-1. **Component Development**: Use Storybook to develop and test components in isolation
-2. **Visual Testing**: Chromatic integration for visual regression testing
-3. **Design Integration**: Figma Code Connect for maintaining design-code consistency
-4. **Type Safety**: Full TypeScript coverage for reliable development
+1. **Component Development**: Build components in `src/components/` and verify them in the running app
+2. **Design System & Figma**: Storybook, Code Connect, and Figma docs live in [wiley/ppux-design-tools](https://github.com/wiley/ppux-design-tools)
+3. **Type Safety**: Full TypeScript coverage for reliable development
 
 ## Demo Pages
 
@@ -258,11 +269,8 @@ for unaccented chips. The custom `palette.neutral` color is not supported.
 3. **[Schema Exports](database/schema-exports/README.md)** - Current schema export workflow and JSON metadata format
 4. **[Reviewer Ingestion Scripts](database/reviewer-ingestion/README.md)** - JSON ingestion, cleanup, and schema export tooling
 5. **[RoleGuard Usage](docs/ROLEGUARD_USAGE.md)** - Role-based UI access patterns in the app
-6. **[Theme Guide](docs/development/theme-guide.md)** - Theme development and customization workflow
-7. **[Storybook Guide](docs/development/storybook-guide.md)** - Component development and story authoring workflow
-8. **[Figma Code Connect Runbook](docs/development/figma-code-connect-runbook.md)** - Reliable one-component MCP workflow
-9. **[Using Figma designs with Code Connect](docs/development/figma-code-connect-usage.md)** - Selecting React or RPM mappings in Dev Mode and Figma MCP
-10. **[Git remotes and deployment](docs/development/git-remotes-and-deployment.md)** - Primary/mirror remotes, `main`/`preview` sync rules, Vercel hosts
+6. **[Theme Guide](https://github.com/wiley/ppux-design-tools/blob/main/docs/development/theme-guide.md)** - Theme development and customization workflow (in `wiley/ppux-design-tools`)
+7. **[Git remotes and deployment](docs/development/git-remotes-and-deployment.md)** - Primary/mirror remotes, `main`/`preview` sync rules, Vercel hosts
 
 #### Additional References
 
@@ -271,17 +279,14 @@ for unaccented chips. The custom `palette.neutral` color is not supported.
 - **[Database SQL Scripts](database/README.md)** - Migration order, RLS model, and operational queries
 - **[Schema Exports](database/schema-exports/README.md)** - Current schema export workflow and JSON metadata format
 - **[RoleGuard Usage](docs/ROLEGUARD_USAGE.md)** - Role-based UI access patterns in the app
-- **[Theme Development](docs/development/theme-guide.md)** - Theme creation and customization
-- **[Storybook Guide](docs/development/storybook-guide.md)** - Component development workflow
-- **[Figma Code Connect Runbook](docs/development/figma-code-connect-runbook.md)** - Property-first MCP flow, resume checklist, and reliable publish process
-- **[Using Figma designs with Code Connect](docs/development/figma-code-connect-usage.md)** - Selecting the right mapping in Dev Mode or through Figma MCP, including the RPM label
+- **[Theme Development](https://github.com/wiley/ppux-design-tools/blob/main/docs/development/theme-guide.md)** - Theme creation and customization
+- **[Design-system docs](https://github.com/wiley/ppux-design-tools/blob/main/docs/README.md)** - Storybook, Code Connect, Figma variables, and MUI guidance (`wiley/ppux-design-tools`)
 - **[Git remotes and deployment](docs/development/git-remotes-and-deployment.md)** - Three-remote sync, preview never behind main, Vercel production/preview hosts
 
 ### Technologies
 
 - [Next.js Documentation](https://nextjs.org/docs) - Learn about Next.js features and API
 - [Material-UI Documentation](https://mui.com/) - Comprehensive MUI component guide
-- [Storybook Documentation](https://storybook.js.org/docs) - Component development best practices
 - [Emotion Documentation](https://emotion.sh/docs) - CSS-in-JS styling guide
 
 ## Deployment
@@ -299,7 +304,7 @@ Pushes to `wiley` or `rarebush` do not drive these deployments. See **[Git remot
 
 1. Prefer committing on `main`; use short-lived feature branches only when needed
 2. Make your changes and test thoroughly
-3. Test with Storybook (`npm run storybook`) and the development server (`npm run dev`)
+3. Test with the development server (`npm run dev`)
 4. Commit your changes with clear, descriptive commit messages
 5. Sync remotes and keep `preview` current:
    ```bash

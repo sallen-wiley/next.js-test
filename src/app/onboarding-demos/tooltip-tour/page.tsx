@@ -316,11 +316,11 @@ export default function TooltipTourDemo() {
         <Toolbar />
 
         <Container maxWidth="lg" ref={setRef("tour-main-content")}>
-          <Box textAlign="center" mb={4}>
+          <Box sx={{ textAlign: "center", mb: 4 }}>
             <Typography variant="h3" component="h1" gutterBottom>
               Tooltip Guided Tour Demo
             </Typography>
-            <Typography variant="h6" color="text.secondary" mb={4}>
+            <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
               This demonstrates an interactive guided tour using tooltips and
               popovers
             </Typography>

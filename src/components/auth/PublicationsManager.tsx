@@ -99,7 +99,7 @@ export default function PublicationsManager() {
       // Enrich publications with reviewer names
       const enrichedPublications = (publicationsRes.data || []).map((pub) => {
         const reviewer = reviewersRes.data?.find(
-          (r) => r.id === pub.reviewer_id,
+          (r) => r.id === pub.reviewer_id
         );
         return {
           ...pub,
@@ -235,7 +235,7 @@ export default function PublicationsManager() {
       console.error("Error saving publication:", error);
       showSnackbar(
         error instanceof Error ? error.message : "Failed to save publication",
-        "error",
+        "error"
       );
     }
   };
@@ -258,7 +258,7 @@ export default function PublicationsManager() {
       console.error("Error deleting publication:", error);
       showSnackbar(
         error instanceof Error ? error.message : "Failed to delete publication",
-        "error",
+        "error"
       );
     }
   };
@@ -279,9 +279,9 @@ export default function PublicationsManager() {
       profile={profile}
     >
       <Box>
-        <Stack direction="row" justifyContent="space-between" sx={{ mb: 3 }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 3 }}>
           <Box>
-            <Typography variant="h5" fontWeight={600}>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               Reviewer Publications
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -485,7 +485,7 @@ export default function PublicationsManager() {
                   setFormData({ ...formData, publication_date: e.target.value })
                 }
                 fullWidth
-                InputLabelProps={{ shrink: true }}
+                slotProps={{ inputLabel: { shrink: true } }}
               />
             </Stack>
           </DialogContent>

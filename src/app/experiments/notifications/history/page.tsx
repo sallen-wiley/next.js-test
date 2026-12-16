@@ -138,7 +138,7 @@ export default function NotificationsHistory() {
         All Notifications
       </Typography>
       <Paper sx={{ p: 2, mb: 2 }}>
-        <Grid container spacing={2} alignItems="center">
+        <Grid container spacing={2} sx={{ alignItems: "center" }}>
           <Grid size={{ xs: 12, md: 3 }}>
             <TextField
               label="Search notifications"
@@ -186,7 +186,7 @@ export default function NotificationsHistory() {
       </Paper>
       {showUndo && (
         <Paper sx={{ p: 2, mb: 2, bgcolor: "#fffbe6" }}>
-          <Stack direction="row" alignItems="center" spacing={2}>
+          <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
             <Typography>Notifications marked as read.</Typography>
             <Button startIcon={<UndoIcon />} onClick={handleUndo}>
               Undo
@@ -195,7 +195,7 @@ export default function NotificationsHistory() {
         </Paper>
       )}
       <Paper sx={{ p: 2 }}>
-        <Stack direction="row" spacing={2} mb={2}>
+        <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
           <Button
             variant="outlined"
             disabled={selected.length === 0}
@@ -227,7 +227,11 @@ export default function NotificationsHistory() {
               >
                 <ListItemText
                   primary={
-                    <Stack direction="row" alignItems="center" spacing={1}>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: "center" }}
+                    >
                       <Chip
                         label={notif.type}
                         color={
@@ -241,7 +245,9 @@ export default function NotificationsHistory() {
                         }
                         size="small"
                       />
-                      <Typography fontWeight={600}>{notif.title}</Typography>
+                      <Typography sx={{ fontWeight: 600 }}>
+                        {notif.title}
+                      </Typography>
                     </Stack>
                   }
                   secondary={
@@ -255,7 +261,7 @@ export default function NotificationsHistory() {
                           {notif.articleTitle}
                         </Typography>
                       )}
-                      <Stack direction="row" spacing={1} mt={1}>
+                      <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
                         <Typography variant="caption" color="text.secondary">
                           {notif.date}
                         </Typography>

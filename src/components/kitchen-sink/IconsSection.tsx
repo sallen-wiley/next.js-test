@@ -2,13 +2,7 @@
 import React from "react";
 import DeleteIcon from "@mui/icons-material/Delete";
 import HomeIcon from "@mui/icons-material/Home";
-import {
-  Grid,
-  Link,
-  Paper,
-  Stack,
-  Typography,
-} from "@mui/material";
+import { Grid, Link, Paper, Stack, Typography } from "@mui/material";
 import type { SvgIconProps } from "@mui/material/SvgIcon";
 
 const FONT_SIZES: NonNullable<SvgIconProps["fontSize"]>[] = [
@@ -45,15 +39,27 @@ export const IconsSection = React.memo(() => {
       <Stack spacing={0.5} sx={{ mb: 2 }}>
         <Typography variant="body2" color="text.secondary">
           Material Icons expose the same{" "}
-          <Typography component="span" variant="body2" sx={{ typography: "mono" as const }}>
+          <Typography
+            component="span"
+            variant="body2"
+            sx={{ typography: "mono" as const }}
+          >
             fontSize
           </Typography>{" "}
           and{" "}
-          <Typography component="span" variant="body2" sx={{ typography: "mono" as const }}>
+          <Typography
+            component="span"
+            variant="body2"
+            sx={{ typography: "mono" as const }}
+          >
             color
           </Typography>{" "}
           props as{" "}
-          <Typography component="span" variant="body2" sx={{ typography: "mono" as const }}>
+          <Typography
+            component="span"
+            variant="body2"
+            sx={{ typography: "mono" as const }}
+          >
             SvgIcon
           </Typography>
           .
@@ -72,7 +78,7 @@ export const IconsSection = React.memo(() => {
         </Typography>
       </Stack>
 
-      <Grid container spacing={3} alignItems="flex-start">
+      <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 5 }}>
           <Paper sx={{ p: 3 }}>
             <Typography
@@ -89,8 +95,10 @@ export const IconsSection = React.memo(() => {
                   key={fontSize}
                   direction="row"
                   spacing={2}
-                  alignItems="center"
-                  sx={fontSize === "inherit" ? { fontSize: 40 } : undefined}
+                  sx={{
+                    alignItems: "center",
+                    ...(fontSize === "inherit" ? { fontSize: 40 } : {}),
+                  }}
                 >
                   <HomeIcon fontSize={fontSize} />
                   <Typography
@@ -121,15 +129,13 @@ export const IconsSection = React.memo(() => {
               direction="row"
               spacing={3}
               useFlexGap
-              flexWrap="wrap"
-              alignItems="center"
+              sx={{ alignItems: "center", flexWrap: "wrap" }}
             >
               {COLORS.map((color) => (
                 <Stack
                   key={color}
                   spacing={0.5}
-                  alignItems="center"
-                  sx={{ minWidth: 72 }}
+                  sx={{ alignItems: "center", minWidth: 72 }}
                 >
                   <DeleteIcon color={color} fontSize="large" />
                   <Typography

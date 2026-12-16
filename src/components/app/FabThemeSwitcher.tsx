@@ -35,12 +35,6 @@ const themeMetadata: Record<
     color: "#1976D2",
     icon: "🎨",
   },
-  sage: {
-    label: "Sage",
-    description: "Nature-inspired with serif headings",
-    color: "#2E8B57",
-    icon: "🌿",
-  },
   wiley: {
     label: "Wiley",
     description: "Professional academic theme",
@@ -279,7 +273,7 @@ export const FabThemeSwitcher: React.FC = () => {
                 primary={meta.label}
                 secondary={meta.description}
                 slotProps={{
-                  primary: { fontWeight: isSelected ? 600 : 400 },
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
                 }}
               />
               {isSelected && <Check sx={{ color: "primary.main", ml: 1 }} />}
@@ -323,7 +317,7 @@ export const FabThemeSwitcher: React.FC = () => {
                 primary={meta.label}
                 secondary={meta.description}
                 slotProps={{
-                  primary: { fontWeight: isSelected ? 600 : 400 },
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
                 }}
               />
               {isSelected && <Check sx={{ color: "primary.main", ml: 1 }} />}
@@ -378,7 +372,7 @@ export const FabThemeSwitcher: React.FC = () => {
                 primary={meta.label}
                 secondary={meta.description}
                 slotProps={{
-                  primary: { fontWeight: isSelected ? 600 : 400 },
+                  primary: { sx: { fontWeight: isSelected ? 600 : 400 } },
                 }}
               />
               {isSelected && <Check sx={{ color: "primary.main", ml: 1 }} />}

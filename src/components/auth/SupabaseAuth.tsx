@@ -139,15 +139,19 @@ export default function SupabaseAuth() {
       />
       <Container maxWidth="sm" sx={{ py: 8 }}>
         <Paper sx={{ p: 4 }}>
-          <Stack spacing={3} alignItems="center">
+          <Stack spacing={3} sx={{ alignItems: "center" }}>
             <LockIcon color="primary" sx={{ fontSize: 48 }} />
-            <Typography variant="h4" component="h1" textAlign="center">
+            <Typography
+              variant="h4"
+              component="h1"
+              sx={{ textAlign: "center" }}
+            >
               Publishing Platforms UX
             </Typography>
             <Typography
               variant="body2"
               color="text.secondary"
-              textAlign="center"
+              sx={{ textAlign: "center" }}
             >
               Please sign in to access the Publishing Platforms UX Test Ground
             </Typography>

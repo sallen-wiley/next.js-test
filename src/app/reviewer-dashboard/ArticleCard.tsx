@@ -86,15 +86,13 @@ export function ArticleCard({
           <Stack spacing={2}>
             <Stack
               direction="row"
-              justifyContent="space-between"
-              alignItems="flex-start"
               spacing={2}
+              sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
             >
               <Stack
                 direction="row"
                 spacing={1}
-                alignItems="center"
-                flexWrap="wrap"
+                sx={{ alignItems: "center", flexWrap: "wrap" }}
               >
                 <Typography variant="subtitle2" color="text.secondary">
                   ID {id}
@@ -138,7 +136,11 @@ export function ArticleCard({
               </Stack>
             </Stack>
 
-            <Typography variant="h6" color={titleColor} fontWeight={700}>
+            <Typography
+              variant="h6"
+              color={titleColor}
+              sx={{ fontWeight: 700 }}
+            >
               {title}
             </Typography>
 
@@ -147,8 +149,7 @@ export function ArticleCard({
               <Stack
                 direction="row"
                 spacing={1}
-                alignItems="center"
-                flexWrap="wrap"
+                sx={{ alignItems: "center", flexWrap: "wrap" }}
               >
                 <Typography variant="body1" color="text.secondary">
                   {authors && authors.length > 0
@@ -159,21 +160,26 @@ export function ArticleCard({
 
               <Stack
                 direction="row"
-                alignItems="flex-start"
-                flexWrap="wrap"
-                justifyContent="space-between"
-                sx={{ gap: 2 }}
+                sx={{
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  gap: 2,
+                  flexWrap: "wrap",
+                }}
               >
                 {/* Left side: Article Type and Academic Editor */}
                 <Stack
                   direction="row"
                   sx={{ minWidth: 0, flexShrink: 1, flexWrap: "wrap", gap: 2 }}
                 >
-                  <Stack direction="row" alignItems="center" sx={{ gap: 0.5 }}>
+                  <Stack
+                    direction="row"
+                    sx={{ alignItems: "center", gap: 0.5 }}
+                  >
                     <Typography
                       variant="body1"
                       color="text.secondary"
-                      fontWeight="bold"
+                      sx={{ fontWeight: "bold" }}
                     >
                       Article Type:
                     </Typography>
@@ -182,11 +188,14 @@ export function ArticleCard({
                     </Typography>
                   </Stack>
 
-                  <Stack direction="row" alignItems="center" sx={{ gap: 0.5 }}>
+                  <Stack
+                    direction="row"
+                    sx={{ alignItems: "center", gap: 0.5 }}
+                  >
                     <Typography
                       variant="body1"
                       color="text.secondary"
-                      fontWeight="bold"
+                      sx={{ fontWeight: "bold" }}
                     >
                       Academic Editor:
                     </Typography>
@@ -199,22 +208,23 @@ export function ArticleCard({
                 {/* Right side: Reviewers metrics */}
                 <Stack
                   direction="row"
-                  alignItems="center"
-                  flexWrap="wrap"
-                  sx={{ minWidth: 0, gap: 1 }}
+                  sx={{
+                    alignItems: "center",
+                    minWidth: 0,
+                    gap: 1,
+                    flexWrap: "wrap",
+                  }}
                 >
                   <Typography
                     variant="body1"
                     color="text.secondary"
-                    fontWeight="bold"
+                    sx={{ fontWeight: "bold" }}
                   >
                     Reviewers:
                   </Typography>
                   <Stack
                     direction="row"
-                    alignItems="center"
-                    flexWrap="wrap"
-                    sx={{ gap: 1 }}
+                    sx={{ alignItems: "center", gap: 1, flexWrap: "wrap" }}
                   >
                     {renderMetricStat(reviewerStats.accepted, "accepted", ",")}
                     {renderMetricStat(reviewerStats.declined, "declined", ",")}
@@ -254,11 +264,15 @@ export function ArticleCard({
             gap: 2,
           }}
         >
-          <Stack direction="row" spacing={0.5} alignItems="center" flexGrow={1}>
+          <Stack
+            direction="row"
+            spacing={0.5}
+            sx={{ alignItems: "center", flexGrow: 1 }}
+          >
             <Typography
               variant="body1"
               color="text.secondary"
-              fontWeight="bold"
+              sx={{ fontWeight: "bold" }}
             >
               Journal:
             </Typography>
@@ -266,11 +280,11 @@ export function ArticleCard({
               {journal}
             </Typography>
           </Stack>
-          <Stack direction="row" spacing={0.5} alignItems="center">
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
             <Typography
               variant="body1"
               color="text.secondary"
-              fontWeight="bold"
+              sx={{ fontWeight: "bold" }}
             >
               Submitted on:
             </Typography>

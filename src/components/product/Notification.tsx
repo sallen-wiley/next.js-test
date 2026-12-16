@@ -3,11 +3,11 @@ import Snackbar from "@mui/material/Snackbar";
 import MuiAlert, { AlertColor } from "@mui/material/Alert";
 import InfoIcon from "@mui/icons-material/InfoOutlined";
 import WarningIcon from "@mui/icons-material/WarningAmberOutlined";
-import ErrorIcon from "@mui/icons-material/ErrorOutline";
-import CheckCircleIcon from "@mui/icons-material/CheckCircleOutline";
+import ErrorIcon from "@mui/icons-material/ErrorOutlineOutlined";
+import CheckCircleIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import AccessTimeIcon from "@mui/icons-material/AccessTimeOutlined";
 import EmailIcon from "@mui/icons-material/EmailOutlined";
-import PersonIcon from "@mui/icons-material/PersonOutline";
+import PersonIcon from "@mui/icons-material/PersonOutlineOutlined";
 import Stack from "@mui/material/Stack";
 
 export type NotificationPreviewType =
